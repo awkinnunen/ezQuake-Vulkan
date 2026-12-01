@@ -1,6 +1,6 @@
 """OpenAI Codex: isolated real-engine Friends gameplay integration (Windows/Linux/macOS)."""
 import argparse, pathlib, subprocess, time, os, json, re, socket, ctypes, zipfile
-p=argparse.ArgumentParser();p.add_argument('executable',type=pathlib.Path);p.add_argument('gamedata',type=pathlib.Path);p.add_argument('output',type=pathlib.Path);p.add_argument('--arena',action='store_true');p.add_argument('--software',action='store_true',help='Small viewport and internal world textures for CPU Vulkan networking tests');p.add_argument('--links',action='store_true',help='Test Windows URI registration; leave the supplied engine/gamedata registered afterward');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('executable',type=pathlib.Path);p.add_argument('gamedata',type=pathlib.Path);p.add_argument('output',type=pathlib.Path);p.add_argument('--arena',action='store_true');p.add_argument('--software',action='store_true',help='Small viewport and internal world textures for CPU Vulkan networking tests');p.add_argument('--links',action='store_true',help='Test Windows URI registration; leave the supplied engine/gamedata registered afterward');p.add_argument('--menu',action='store_true',help='Join through native confirmation without registering OS links');a=p.parse_args()
 exe=a.executable.resolve();assets=a.gamedata.resolve();out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
 children=[];handles=[];serial=0
 def text(path,s):path.write_text(s,encoding='ascii')
@@ -27,6 +27,8 @@ def profile(name,host=False,invite=None):
   run=common+'alias f_spawn "exec poll.cfg"\ndev_friends join "'+str(invite).replace('\\','/')+'"\n'
  if host and a.arena:
   run=common+'alias f_spawn "exec poll.cfg"\nmenu_local\ndev_local_menu map dm6\ndev_local_menu bots 1\ndev_local_menu friends 1\ndev_local_menu start\n'
+ if not host and a.menu:
+  run=common+'alias f_spawn "exec poll.cfg"\nexec poll.cfg\ndev_friends stage "'+str(invite).replace('\\','/')+'"\n'
  if not host and a.links:run=common+'alias f_spawn "exec poll.cfg"\nexec poll.cfg\n'
  deferred=run[len(common):] if host else ''
  text(d/'qw/run.cfg',common+'dev_friends poll\n' if host else run)
@@ -59,6 +61,11 @@ def profile(name,host=False,invite=None):
    command(d,'dev_friends key escape\ndev_friends status');assert log(d).rfind('confirm=0')>log(d).rfind('confirm=2'),'Cancel did not preserve the game'
    forward=subprocess.run([str(exe),'-basedir',str(d),'-friends-invite',invite.read_text()],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0));assert forward.returncode==0
    wait(lambda:log(d).count('waiting for your confirmation')>=2)
+  command(d,'dev_friends key enter',ack=False)
+ if not host and a.menu and not a.links:
+  wait(lambda:'waiting for your confirmation' in log(d))
+  command(d,'dev_friends status')
+  assert 'FRIENDS_UI menu=1 confirm=2' in log(d),'Native invitation confirmation missing'
   command(d,'dev_friends key enter',ack=False)
  return d,child
 def log(d):
@@ -127,7 +134,7 @@ try:
   tmp=d/'qw/control.tmp';text(tmp,'if $friends_test_serial != %d then exec job%d.cfg\n'%(serial,serial));os.replace(tmp,d/'qw/control.cfg')
   c.wait(timeout=20);assert c.returncode==0,'Engine did not exit cleanly'
  result={'pass':True,'map':'dm6','mapTransition':'dm2','spawnedPlayers':3,'friendsGuests':2,'sameProcessRejoin':True,'chatReplicated':True,'closeInvitesKeepsGuests':True,'ordinaryUDPWorks':not a.arena,'arenaAutoInvitesAndBot':a.arena,'invitationGateBlocksPlainUDP':True,'cleanExit':True,'scope':'local processes through existing Frag-Net broker, native Vulkan engine'}
- result.update(softwareRendererFixture=a.software,uriColdStart=a.links,uriWindowsShellAndExistingProcess=a.links and os.name=='nt',uriUnixIPC=a.links and os.name!='nt',uriConfirmationAndCancel=a.links,uriSecretRedacted=a.links,uriInjectionRejected=a.links)
+ result.update(nativeMenuConfirmation=a.menu,softwareRendererFixture=a.software,uriColdStart=a.links,uriWindowsShellAndExistingProcess=a.links and os.name=='nt',uriUnixIPC=a.links and os.name!='nt',uriConfirmationAndCancel=a.links,uriSecretRedacted=a.links,uriInjectionRejected=a.links)
  (out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
 finally:
  for c in children:

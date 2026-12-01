@@ -8,14 +8,21 @@ layout(set = 1, binding = 0) uniform sampler2D detailTexture[2];
 
 layout(location = 0) in vec2 inTexCoord;
 layout(location = 1) in vec2 inDetailCoord;
+layout(location = 2) flat in uint inFlags;
 
 #include "vk_world_push.glsl"
+#define CV_SET 3
+#define MATERIAL_SET 2
+#include "vk_competitive.glsl"
+#include "vk_shadows.glsl"
+#include "vk_materials.glsl"
 
 layout(location = 0) out vec4 fragColour;
 
 void shadeScene()
 {
-	vec4 texColour = texture(overlayTexture[0], inTexCoord);
+	// Displace emission by the same material height as its base surface.
+	vec4 texColour = texture(overlayTexture[0], matUV(inTexCoord));
 
 	if (worldFlag(VK_WORLD_DETAIL)) {
 		vec4 detail = texture(detailTexture[0], inDetailCoord);

@@ -43,6 +43,7 @@ static qbool vk_recreate_surface_requested;
 // PERF-OPT-001, OpenAI Codex, 2026-09-14: defer the initial scene pass until
 // after the normals prepass. Keep command-buffer and render-pass state separate.
 static qbool vk_scene_pass_started;
+static qbool vk_water_resume;
 static qbool vk_scene_clear_color;
 static VkClearValue vk_scene_clear_values[5];
 // A freshly (re)created swapchain/MSAA image's real Vulkan layout is
@@ -713,6 +714,7 @@ void VK_BeginFrame(void)
 	}
 }
 
+void VK_BeginWaterResumePass(void) { vk_water_resume=true;VK_BeginScenePass();vk_water_resume=false; }
 void VK_BeginScenePass(void)
 {
 	VkCommandBuffer commandBuffer = VK_CurrentCommandBuffer();
@@ -724,7 +726,7 @@ void VK_BeginScenePass(void)
 	renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
 	// First use honors the frame's latched clear (including offscreen targets).
 	// A resumed pass LOADs color and clears depth, exactly as before this change.
-	renderPassInfo.renderPass = VK_FrameRenderPass(vk_scene_clear_color);
+	renderPassInfo.renderPass = (vk_water_resume?VK_WaterResumeRenderPass():VK_FrameRenderPass(vk_scene_clear_color));
 	renderPassInfo.framebuffer = vk_options.swapChain.postProcessActive ?
 		VK_PostProcessFramebuffer(vk_options.frame.imageIndex) : vk_options.swapChain.framebuffers[vk_options.frame.imageIndex];
 	if (renderPassInfo.framebuffer == VK_NULL_HANDLE) {

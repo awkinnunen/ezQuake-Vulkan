@@ -1,0 +1,53 @@
+{
+  "materials": 370,
+  "height_maps": 349,
+  "lights": 48,
+  "outputs": [
+    {
+      "file": "ezv-materials-local.pk3",
+      "sha256": "ae1488fa9652d8b1b8d75f88b5d6a4a33ebc3b76e917c47305a3bab641eb3f31",
+      "bytes": 3322457,
+      "entries": 742
+    },
+    {
+      "file": "ezv-rtlights-local.pk3",
+      "sha256": "31be45fcbee45cd1f6b29cc8f7d5e0a4da3dae162f7be77ab942d3570aa5a67e",
+      "bytes": 403570,
+      "entries": 52
+    }
+  ],
+  "sources": [
+    {
+      "file": "tex-hemebond-v0.6.pk3",
+      "url": "https://github.com/hemebond/quake-textures/releases/download/v0.6/tex-hemebond-v0.6.pk3",
+      "sha256": "a9567b6bca59387eaaeabe125ba5327749261d39d201344b45dff468d80881f9",
+      "bytes": 3700806
+    },
+    {
+      "file": "rtlights_hemebond_v1.0.2.pk3",
+      "url": "https://github.com/hemebond/quake-rtlights/releases/download/v1.0.2/rtlights_hemebond_v1.0.2.pk3",
+      "sha256": "4e45b664549dbaccd68fa8d496b8380a87354d78b1ff78e451b56adff31b1762",
+      "bytes": 6159470
+    },
+    {
+      "file": "dikhololo_night.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/dikhololo_night.jpg",
+      "sha256": "731f85f826c34ccfcc991412e8c19e6892a843e90f41e422cccdb10168018eb2",
+      "bytes": 9443888
+    }
+  ],
+  "date": "2026-09-24",
+  "requested_by": "AWK",
+  "prepared_by": "OpenAI Codex",
+  "installed_under": "development gamedata/nquake/qw",
+  "public_distribution": false,
+  "authors": [
+    "Hemebond and original contributors",
+    "Greg Zaal / Poly Haven"
+  ],
+  "limitations": [
+    "Hemebond redistribution terms not established",
+    "No whole-pack diffuse replacements",
+    "Legacy inputs do not provide measured metalness/roughness; importer supports authored maps and constants"
+  ]
+}

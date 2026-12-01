@@ -27,6 +27,9 @@ change and the distinction between inherited work, user direction and Codex impl
   MSAA and FXAA. Contextual help, disabled dependencies and video restart feedback.
 - Raster point/spot shadow maps, BSP/authored lights, cached maps and bounded updates.
   Includes the DM6 baked-light stability fix and corrected multiview resource ownership.
+- Optional surface normal/specular/metal-rough maps, parallax/relief, static
+  environment reflections, screen-space water refraction and bounded `.rtlights`.
+  See [materials, local resource installation and limits](docs/MATERIALS.md).
 - Native graphics categories with live CFG preview, Enter/click to load, Escape to cancel and safe saving.
   Balanced, Ultra competitive and Athmospheric presets; Quick WASD, Quick ESDF and nQuake controls.
 - Native Local Arena setup and in-game KTX bot controls on local or remote servers.

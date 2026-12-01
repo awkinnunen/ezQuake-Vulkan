@@ -395,9 +395,6 @@ bigmenu_items_t mainmenu_items[] = {
 	{"Multiplayer", M_Menu_MultiPlayer_f},
 #ifndef CLIENTONLY
 	{"Local Arena", MLocal_Open},
-#ifdef WITH_FRIENDS
-	{"Friends", Friends_Open},
-#endif
 #endif
 	{"Options", M_Menu_Options_f},
 	{"Demos", M_Menu_Demos_f},

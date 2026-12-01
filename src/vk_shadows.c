@@ -13,6 +13,10 @@
 #include "vk_local.h"
 #include "competitive_visuals.h"
 #include "vk_shadows.h"
+#include "rtlights.h"
+#include "vk_materials.h"
+#include "vx_stuff.h"
+#include "r_sprite3d.h"
 #include <stddef.h>
 #include <math.h>
 
@@ -22,9 +26,9 @@
 #define SHADOW_ALIAS 256
 #define SHADOW_WIDTH 3072
 #define SHADOW_HEIGHT 4096
-typedef struct {float inverse[16],viewport[4],settings[4],positions[SHADOW_LIGHTS][4],colors[SHADOW_LIGHTS][4],camera[4],directions[SHADOW_LIGHTS][4],modes[4];} shadow_uniform_t;
+typedef struct {float inverse[16],viewport[4],settings[4],positions[SHADOW_LIGHTS][4],colors[SHADOW_LIGHTS][4],camera[4],directions[SHADOW_LIGHTS][4],modes[4],material[SHADOW_LIGHTS][4],cookieRows[SHADOW_LIGHTS*3][4];} shadow_uniform_t;
 typedef struct {float world[16],light[4],params[4],direction[4];} shadow_push_t;
-typedef char shadow_uniform_size[(sizeof(shadow_uniform_t)==512)?1:-1];
+typedef char shadow_uniform_size[(sizeof(shadow_uniform_t)==1024)?1:-1];
 typedef char shadow_push_size[(sizeof(shadow_push_t)==112)?1:-1];
 typedef struct {unsigned first,count;float modelview[16],lerp,radius;texture_ref texture;} shadow_alias_t;
 typedef struct {unsigned first,count;float world[16];texture_ref texture; qbool alias;float lerp;float center[3],radius;} shadow_caster_t;
@@ -40,7 +44,7 @@ static VkPipeline pipelines[2];
 static VkFormat format;
 #define MAP_LIGHTS 256
 #define LIGHT_CANDIDATES (MAX_DLIGHTS+MAP_LIGHTS)
-typedef struct {dlight_t light;float direction[3],cone;int style;} map_light_t;
+typedef struct {dlight_t light;float direction[3],cone;int style;float ambient,diffuse,specular;qbool noShadow,external;int flags,cookie;float cookieMatrix[3][3],corona,coronasize;} map_light_t;
 static map_light_t mapLights[MAP_LIGHTS],lightData[LIGHT_CANDIDATES];
 static int mapLightCount;static model_t *lightWorld;
 static unsigned updateCursor[VK_MAX_FRAMES_IN_FLIGHT*SHADOW_VIEWS];
@@ -156,7 +160,7 @@ static void ParseLights(const char *data) {
  for(i=0;i<count && mapLightCount<MAP_LIGHTS;++i) {
   light_entity_t *e=&entities[i];map_light_t *l;
   if(strncmp(e->classname,"light",5) || !e->hasOrigin || e->radius<16)continue;
-  l=&mapLights[mapLightCount++];memset(l,0,sizeof(*l));l->light.type=lt_custom;l->style=e->style;
+  l=&mapLights[mapLightCount++];memset(l,0,sizeof(*l));l->light.type=lt_custom;l->style=e->style;l->diffuse=l->specular=1;
   VectorCopy(e->origin,l->light.origin);l->light.radius=bound(16,e->radius,4096);
   for(j=0;j<3;++j)l->light.color[j]=(int)(bound(0,e->color[j],4)*255);
   if(e->target[0])for(j=0;j<count;++j)if(!strcmp(e->target,entities[j].name)&&entities[j].hasOrigin){
@@ -166,12 +170,36 @@ static void ParseLights(const char *data) {
  }
  Q_free(entities);
 }
+static int ParseRTLights(char *data,const char *path) {
+ int accepted=0,bad=0,overflow=0,cookies=0,coronas=0,lineNumber=0;char *line=data;
+ while(line && *line) {
+  char *next=strchr(line,'\n');rtl_light_t src;int result,j;
+  if(next)*next++=0;++lineNumber;result=RTL_ParseLine(line,&src);line=next;
+  if(result<0){if(++bad<=5)Con_Printf("RTLIGHTS invalid line %s:%d\n",path,lineNumber);continue;}if(!result)continue;
+  if(mapLightCount==MAP_LIGHTS){++overflow;continue;}
+  {map_light_t *l=&mapLights[mapLightCount++];memset(l,0,sizeof(*l));
+   l->light.type=lt_custom;VectorCopy(src.origin,l->light.origin);l->light.radius=src.radius;l->style=src.style;
+   for(j=0;j<3;++j)l->light.color[j]=(int)(src.color[j]*255);
+   l->ambient=src.ambient;l->diffuse=src.diffuse;l->specular=src.specular;l->noShadow=!src.shadow;l->external=true;l->flags=src.flags;
+   l->cookie=VK_MaterialCookieIndex(src.cubemap);cookies+=src.cubemap[0]!=0 && !l->cookie;
+   AngleVectors(src.angles,l->cookieMatrix[0],l->cookieMatrix[1],l->cookieMatrix[2]);VectorScale(l->cookieMatrix[1],-1,l->cookieMatrix[1]);
+   l->corona=src.corona;l->coronasize=src.coronasize;coronas+=src.corona>0;++accepted;
+  }
+ }
+ Con_Printf("RTLIGHTS loaded=%d invalid=%d overflow=%d cookies-missing=%d coronas=%d\n",accepted,bad,overflow,cookies,coronas);
+ return accepted;
+}
 static void MapLights(void) {
- if(lightWorld!=cl.worldmodel) {
+ static int externalMode=-1;
+ static char mapName[MAX_QPATH];
+ if(lightWorld!=cl.worldmodel || (cl.worldmodel && strcmp(mapName,cl.worldmodel->name)) || externalMode!=(int)CV_Value(CV_rtlights)) {
   char path[MAX_QPATH],map[MAX_QPATH];byte *data;int length;lightWorld=cl.worldmodel;mapLightCount=0;
+  externalMode=(int)CV_Value(CV_rtlights);
+  strlcpy(mapName,lightWorld?lightWorld->name:"",sizeof(mapName));
   if(!lightWorld)return;
   COM_FileBase(lightWorld->name,map);
-  data=FS_LoadHeapFile(lightWorld->name,&length);
+  if(externalMode){snprintf(path,sizeof(path),"maps/%s.rtlights",map);data=VK_MaterialReadText(path,2*1024*1024);if(data){ParseRTLights((char*)data,path);Q_free(data);}}
+  data=(mapLightCount || externalMode==2)?NULL:FS_LoadHeapFile(lightWorld->name,&length);
   if(data && length>=sizeof(dheader_t)) {
    dheader_t *header=(dheader_t*)data;
    int offset=LittleLong(header->lumps[LUMP_ENTITIES].fileofs),size=LittleLong(header->lumps[LUMP_ENTITIES].filelen);
@@ -182,7 +210,7 @@ static void MapLights(void) {
   }
   Q_free(data);
   snprintf(path,sizeof(path),"lights/%s.vklights",map);
-  data=FS_LoadHeapFile(path,NULL);if(data){ParseLights((const char*)data);Q_free(data);}
+  data=VK_MaterialReadText(path,2*1024*1024);if(data){ParseLights((const char*)data);Q_free(data);}
   Con_Printf("SHADOW_MAP lights=%d map=%s\n",mapLightCount,map);
  }
 }
@@ -192,7 +220,7 @@ void VK_ShadowSelect(void) {
  memcpy(old,selectedHistory[viewIndex],sizeof(old));
  CV_TestLights();MapLights();
  memset(lightData,0,sizeof(lightData));
- for(i=0;i<MAX_DLIGHTS;++i)lightData[i].light=cl_dlights[i];
+ for(i=0;i<MAX_DLIGHTS;++i){lightData[i].light=cl_dlights[i];lightData[i].diffuse=lightData[i].specular=1;}
  for(i=0;i<mapLightCount;++i){lightData[MAX_DLIGHTS+i]=mapLights[i];lightData[MAX_DLIGHTS+i].light.radius*=CV_Value(CV_maplightscale);}
  selectedCount=aliasCount=0;aliasOverflow=false;memset(selected,255,sizeof(selected));
  if(previousWorld!=cl.worldmodel || cl.time<previousTime || cl.time-previousTime>1) {memset(old,255,sizeof(old));memset(selectedHistory,255,sizeof(selectedHistory));}
@@ -200,6 +228,7 @@ void VK_ShadowSelect(void) {
  if(!VK_ShadowEnabled()||!frames[Slot()].mapped) return;
  for(i=0;i<MAX_DLIGHTS+(CV_Value(CV_maplights)>0?mapLightCount:0);++i) {
   vec3_t d;float distance;
+  if(lightData[i].external && !(lightData[i].flags & (CV_Value(CV_maplights)>1.5f?2:1)))continue;
   if((i<MAX_DLIGHTS && !(cl_dlight_active[i/32]&(1u<<(i%32)))) || lightData[i].light.radius<16) continue;
   VectorSubtract(lightData[i].light.origin,r_refdef.vieworg,d);distance=VectorLength(d);
   if(distance>CV_Value(CV_shadowdistance)+lightData[i].light.radius) continue;
@@ -215,6 +244,21 @@ void VK_ShadowSelect(void) {
  memcpy(selectedHistory[viewIndex],selected,sizeof(selected));viewLights[viewIndex]=selectedCount;
 }
 qbool VK_ShadowManagedLight(int index) {int i;if(!R_UseVulkan()) return false;for(i=0;i<selectedCount;++i) if(index==selected[i]) return true;return false;}
+void VK_ShadowCoronas(void) {
+ int i;texture_ref texture=corona_textures[CORONATEX_STANDARD].texnum;
+ if(!VK_ShadowEnabled() || !CV_Value(CV_rtlights) || !CV_Value(CV_maplights) || !CV_Value(CV_lightcoronas) || !amf_coronas.integer || !VK_TextureReady(texture))return;
+ R_Sprite3DInitialiseBatch(SPRITE3D_RTLIGHT_CORONAS,r_state_coronas,texture,0,r_primitive_triangle_strip);
+ for(i=0;i<mapLightCount;++i){map_light_t *l=&mapLights[i];vec3_t impact,normal,d;byte color[4]={0};float size,alpha;r_sprite3d_vert_t *vert;int j;
+  if(!l->external || l->corona<=0 || !(l->flags&(CV_Value(CV_maplights)>1.5f?2:1)))continue;
+  VectorSubtract(l->light.origin,r_refdef.vieworg,d);if(VectorLength(d)>CV_Value(CV_shadowdistance)+l->light.radius)continue;
+  CL_TraceLine(r_refdef.vieworg,l->light.origin,impact,normal);VectorSubtract(impact,l->light.origin,d);if(VectorLength(d)>1)continue;
+  size=l->light.radius*CV_Value(CV_maplightscale)*l->coronasize*.5f;alpha=l->corona*CV_Value(CV_lightcoronas)*d_lightstylevalue[l->style]/256.0f;
+  for(j=0;j<3;++j)color[j]=(byte)bound(0,l->light.color[j]*alpha,255);
+  vert=R_Sprite3DAddEntry(SPRITE3D_RTLIGHT_CORONAS,4);if(!vert)break;
+  for(j=0;j<4;++j){float x=j&1?1:-1,y=j&2?-1:1;
+   R_Sprite3DSetVert(vert+j,l->light.origin[0]+size*(vright[0]*x+vup[0]*y),l->light.origin[1]+size*(vright[1]*x+vup[1]*y),l->light.origin[2]+size*(vright[2]*x+vup[2]*y),j&1?1:0,j&2?1:0,color,0);}
+ }
+}
 qbool VK_ShadowCasterRelevant(entity_t *ent) {
  int i;if(!R_UseVulkan()||!ent||ent->renderfx&RF_WEAPONMODEL) return false;
  for(i=0;i<selectedCount;++i){vec3_t d;VectorSubtract(ent->origin,lightData[selected[i]].light.origin,d);if(VectorLength(d)<lightData[selected[i]].light.radius+(ent->model?ent->model->radius:128)) return true;}
@@ -428,7 +472,12 @@ void VK_ShadowRender(void) {
   VectorCopy(lightData[selected[i]].direction,uniform.directions[i]);uniform.directions[i][3]=lightData[selected[i]].cone;
   /* Negative cone identifies an omnidirectional map light. */
   if(selected[i]>=MAX_DLIGHTS && !uniform.directions[i][3])uniform.directions[i][3]=-1;
+  uniform.material[i][3]=(float)lightData[selected[i]].cookie;
+  for(j=0;j<3;++j){VectorCopy(lightData[selected[i]].cookieMatrix[j],uniform.cookieRows[i*3+j]);uniform.cookieRows[i*3+j][3]=CV_Value(CV_lightcookies);}
+  uniform.cookieRows[i*3+1][3]=(float)VK_MaterialCookieRows();
+  uniform.material[i][0]=lightData[selected[i]].ambient;uniform.material[i][1]=lightData[selected[i]].diffuse;uniform.material[i][2]=lightData[selected[i]].specular;
   uniform.colors[i][3]=complete?CV_Value(CV_shadowstrength):0;
+  if(lightData[selected[i]].noShadow){uniform.colors[i][3]=0;frames[slot].hashes[i]=0;continue;}
   if(!complete){frames[slot].hashes[i]=0;++lastOverflow;continue;} // Complete unshadowed light, never a partial occluder map.
   {
    unsigned long long hash=Hash(uniform.positions[i],16,1469598103934665603ULL);

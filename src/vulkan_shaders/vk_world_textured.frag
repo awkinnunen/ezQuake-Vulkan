@@ -16,6 +16,7 @@ layout(location = 2) flat in uint inFlags;
 #define CV_WORLD_FRAGMENT
 #include "vk_competitive.glsl"
 #include "vk_shadows.glsl"
+#include "vk_materials.glsl"
 
 layout(location = 0) out vec4 fragColour;
 
@@ -70,6 +71,7 @@ void shadeScene()
 		texCoord = vec2(0.0);
 	}
 
+	if(pushConstants.surfaceType<.5)texCoord=matUV(texCoord);
 	vec4 texColour = texture(worldTexture[0], texCoord);
 	if (pushConstants.surfaceType < 0.5) texColour.rgb = cvMaterial(worldTexture[0], texCoord, texColour.rgb, (inFlags & 8u) != 0u);
 
@@ -77,7 +79,7 @@ void shadeScene()
 		discard;
 	}
 
-	fragColour = vec4(hdrMaterial(applyDrawflatTint(texColour.rgb)), 1.0);
+	fragColour = vec4((pushConstants.surfaceType<.5 && matAvailable(texCoord)?matShade(texCoord,texColour.rgb,vec3(1)):hdrMaterial(applyDrawflatTint(texColour.rgb))*(pushConstants.surfaceType<.5?vec3(1)+shadowIrradiance():vec3(1))), 1.0);
 	if (worldFlag(VK_WORLD_DETAIL)) {
 		vec4 detail = texture(detailTexture[0], inDetailCoord);
 		fragColour = vec4(detail.rgb * fragColour.rgb * 2.0, fragColour.a);
@@ -98,6 +100,7 @@ void shadeScene()
 layout(location=1) out vec4 fragEmission;
 void main() {
  shadeScene();
- if(pushConstants.surfaceType<.5) fragColour.rgb += fragColour.rgb*shadowIrradiance();
+ if(pushConstants.fastTurb<.5)fragColour.rgb=matWater(inTexCoord,fragColour.rgb);
+
  fragEmission=vec4(vec3(0), fragColour.a);
 }

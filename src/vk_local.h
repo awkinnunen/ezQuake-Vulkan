@@ -209,6 +209,8 @@ void VK_Draw3DSprites(void);
 VkCommandBuffer VK_CurrentCommandBuffer(void);
 // PERF-OPT-001: scene pass may be deferred while its command buffer is active.
 void VK_BeginScenePass(void);
+void VK_BeginWaterResumePass(void);
+VkRenderPass VK_WaterResumeRenderPass(void);
 void VK_EndScenePass(void);
 
 // (common)

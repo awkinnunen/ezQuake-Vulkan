@@ -3,6 +3,8 @@
 layout(std140,set=CV_SET,binding=0) uniform CompetitiveVisuals {
  vec4 world, floorTint, wallTint, light, levels, shape, rim, rimColor, post, post2;
  mat4 modelView;
+ vec4 mat0, mat1, matExtra, water, matView;
+ mat4 matWorld;vec4 matCamera;
 } cv;
 #endif
 

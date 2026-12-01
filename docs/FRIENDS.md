@@ -4,22 +4,25 @@
 
 1. Open **Local Arena** and choose the map, mode and bots.
 2. Set **Who can join** to **Friends (invitation)**, then start the game.
-3. Open **Esc → Friends / invitations → Copy invitation** once the room is ready.
+3. Open **Esc → Local Arena / invitations → Copy invitation** once the room is ready.
 4. Send the copied link to your friends yourself.
 
 An existing local multiplayer game can also be opened through **Open / resume
-invitations**. Friends controls are available from the main and in-game menus.
+invitations** in Local Arena. New-game setup, current-game invitations and joining
+a friend share the same native settings page. The main menu has one **Local Arena**
+entry; the in-game shortcut opens its invitation section and Back returns to the
+in-game menu. `menu_friends` remains a shortcut to that same section.
 An online guest can join another invitation but cannot administer someone else's
 server through these controls. Ordinary KTX match/bot permissions still apply.
 
 ## Join a game
 
-Copy the complete `ezquake-vulkan://join?...` invitation, open **Friends → Paste
+Copy the complete `ezquake-vulkan://join?...` invitation, open **Local Arena → Paste
 invitation and join**, and confirm. Confirmation leaves your current game.
 Both sides need this Friends-enabled engine build and the map/game resources.
 The earlier standalone probe's `/probe` links are deliberately not game links.
 
-Enable **Friends → Windows links** once on each Windows installation to make
+Enable **Local Arena → Invitation links** once on each Windows installation to make
 clickable invitations open this game. Registration applies only to the current
 Windows user and does not need administrator rights. A link opens a confirmation
 in the matching running game, or launches that installation if it is closed.
@@ -28,7 +31,7 @@ Toggle the setting again to remove this installation's registration. Register
 again after moving the game folder. Other installations can take over the handler;
 the Windows setting reports whether it currently points at this executable and game folder.
 
-Linux and macOS use **Friends → Invitation links**. Unix Starter registers links
+Linux and macOS use **Local Arena → Invitation links**. Unix Starter registers links
 for the installing user by default (`--no-links` skips this). Linux creates a
 desktop protocol handler; macOS registers the installed app with LaunchServices.
 Private, profile-specific Unix sockets deliver links to an already running game.
@@ -133,7 +136,8 @@ binary fragments, malformed bounds, identity persistence, locking, rotation,
 DPAPI (Windows) or private-file permissions (Unix), and corrupt-file rejection.
 `tools/friends-probe/Test-GameTransport.py`,
 `Test-Admission.py` and `Test-EngineFriends.py` run bounded tests with owned rooms.
-The engine test's `--arena --links` mode covers cold start, actual Windows shell
+The engine test's `--arena --menu` mode exercises real guest connections through
+the native confirmation without changing OS registration. The `--arena --links` mode covers cold start, actual Windows shell
 dispatch to a running profile, confirmation/cancel, command-injection rejection,
 secret redaction and multiplayer gameplay. That mode leaves the supplied engine
 and game-data directory registered after the test. Developer polling runs after
@@ -146,3 +150,13 @@ directed by **AWK**. ezQuake/QW, KTX, FTE, libjuice and OpenSSL retain their ori
 authorship and licenses. OpenSSL's Apache-2.0 license means the combined binary is
 distributed under GPL-3.0-or-later, exercising the engine's GPL-2.0-or-later option.
 Retain all dependency notices and matching source when packaging this build.
+
+## Local Arena unification (2026-09-25)
+
+ARENA-FRIENDS-001 was requested by AWK and implemented by OpenAI Codex. The
+standalone Friends page is now part of Local Arena. Existing links, host identities
+and transport remain compatible. Confirm/Cancel are a modal step of Local Arena;
+no invitation joins automatically. Disabled host/guest actions retain their
+explanations. `Test-ArenaFriendsMenu.ps1` exercises keyboard/mouse navigation,
+map selection, invitation confirmation/cancel and return to the in-game menu.
+See `provenance/arena-friends-validation.json` for the recorded checks.

@@ -7,6 +7,9 @@ layout(location = 2) in vec2 inDetailCoord;
 layout(location = 3) in uint inFlags;
 
 #include "vk_world_push.glsl"
+#define CV_SET 4
+#include "vk_competitive.glsl"
+layout(location=4) out vec3 materialPosition;
 
 layout(location = 0) out vec2 outTexCoord;
 layout(location = 1) out vec2 outDetailCoord;
@@ -20,6 +23,7 @@ void main()
 	clip.z = clip.z * 0.5 + clip.w * 0.5;
 
 	gl_Position = clip;
+ materialPosition=(cv.matWorld*vec4(inPosition,1)).xyz;
 	outTexCoord = inTexCoord;
 	outDetailCoord = inDetailCoord;
 	outFlags = inFlags;

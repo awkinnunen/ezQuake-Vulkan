@@ -1,0 +1,1445 @@
+{
+  "schema": 1,
+  "date": "2026-09-24",
+  "author": "OpenAI Codex",
+  "requested_by": "AWK",
+  "baseline": "1cb04809fe61905667565f5d7a741395db2bb564",
+  "platform": "Windows x64; AMD Radeon integrated, Vulkan 1.2.188; 800x600 fixtures",
+  "build": {
+    "releaseSHA256": "E0B3C8A62AF540C8485083C4D8506385926CCA102E06CCD71E97C53B1BEBB39E",
+    "debugSHA256": "158439C7E4F6C48721DA6BD94101BF8B2105495CB96A86E4B4256AF2BE3AEB0E",
+    "status": "Debug/Release builds and 25 SPIR-V modules pass; MAT-STYLE-001 neutral-material regression and full Release material matrix pass",
+    "shaders": {
+      "vk_alias_model_frag.spv": "76595ea82384864783d7c5d9ca4bf131d6f0913b098483f194eface6459bb721",
+      "vk_alias_model_vert.spv": "b381b4d89d3b54e46d1af205409d36691fd7023ce902cf45e4f17a423b250845",
+      "vk_hud_color_frag.spv": "7f446888896bcbc6c2b3f0170e8daeacd32cfd84a988376cf91e6ff87b35f5ce",
+      "vk_hud_color_vert.spv": "119a302d6b0ddd914c2ee5d038467b28945856c659063a89ce4d245206187e95",
+      "vk_hud_image_frag.spv": "c52dc752fddbe4d4c65fa9859a7bd517f0c2460e2c0de7f2d39bbcfb24ec6259",
+      "vk_hud_image_vert.spv": "697b842fdf774c2aafcce80bcb5239201fad27f337a02bc3520c4f4852e0fb74",
+      "vk_post_process_frag.spv": "043759688bf9918c3b327ce203b713bb5dd06b9db3852f1ef0263869161ff7b3",
+      "vk_post_process_vert.spv": "edca3820ac0d918f72ccf3b507e7f74d1cdcb1e21e2df2bf5a6692f9eceb8ae8",
+      "vk_shadow_frag.spv": "6cbcf7217a996b820298a62b34aa0de742f8ca181c50d1fa2b29c757c269919e",
+      "vk_shadow_vert.spv": "2b5eca1b2a8d6b826a66c944d63895f04570c0545f3b5b4a63dac79d1a9a0730",
+      "vk_sprite3d_frag.spv": "e46df0267b8eb510879f57652bbe839c4f4f57e65db94dc8991a51cc858eb5be",
+      "vk_sprite3d_vert.spv": "dfdc1b200803f4ffa387ce94a85b8c70a239e961e05ac7acf6cf05fdc47b84ad",
+      "vk_world_alpha_textured_frag.spv": "9a13b5b7e4841bafe5d5e2dcf98b910a05ed548a0a815cf962996ff9e0bcde6d",
+      "vk_world_alpha_textured_vert.spv": "56645c4994bb3624bc0f3cdd352bc11e6a5174c1d9a76086c3bd3380d5dac0df",
+      "vk_world_flat_frag.spv": "a6ebc4baecce4a2e731a94ab19e9b62183dd0587f09ad78e7b55bccc26b68c39",
+      "vk_world_flat_vert.spv": "002ada5c22fea6127127effd4278253409dd9ec2161cc9ba62e92ce5111fa649",
+      "vk_world_lightmapped_frag.spv": "7b3d2d7d270e0e2e2ddb24aa8b6e2bb45803e430fbe8487d2d771b93add17545",
+      "vk_world_lightmapped_vert.spv": "38cb8766c896c21069df6fdc84b887ef5e0eaedc5107c19027f231fd40579dd7",
+      "vk_world_normals_frag.spv": "66968a074b4b530445be2196732749e8e90b012a4b61af3404a1fe549db4ada2",
+      "vk_world_normals_vert.spv": "ecde373808c4483787ce7e437963ea417aa27b241fac67800588b51c078f5596",
+      "vk_world_outline_frag.spv": "747a331b5bbc01bc3a8b7ac6235b2d07f9b50187ce55032379c347ea9ad3a45a",
+      "vk_world_overlay_frag.spv": "cddee47c0739c225554cf5b3b7619d6beb0887701e4d86ac8e9d61a3db99f10a",
+      "vk_world_overlay_vert.spv": "c653055d0014133a24c84ae7e9502897700e3a9e094b61176771b8a9a0a3c15e",
+      "vk_world_textured_frag.spv": "fea28f1aedcbec77fb4d4f0b1adc6f92522eccae1e3b5174aef3817a0a04a832",
+      "vk_world_textured_vert.spv": "406875845fbeb03c9b49dcef3f9f030a70db34a928ca27263fc2a85fd1035ad6"
+    },
+    "spirv_validation": "All 25 modules pass spirv-val --target-env vulkan1.0"
+  },
+  "parser": {
+    "status": "pass",
+    "validPackageLights": 9786,
+    "invalidPackageLights": 0,
+    "mapFiles": 48,
+    "edgeCases": "Comments, optional fields, flags/styles, finite values, paths, zero/negative radius"
+  },
+  "runs": [
+    {
+      "profile": "materials-acceptance",
+      "configuration": "Debug",
+      "status": "pass",
+      "scope": "36 image cases before final emission alignment; active materials, HDR/MSAA water, DM6, controls and exact feature-off return",
+      "logSHA256": "1896cc860b4d185883cdca96c1ca3cd6f37f1d29aae221963a98e075fe243513",
+      "completionMarker": true,
+      "validationErrors": 0,
+      "screenshots": 37,
+      "images": {
+        "author": "OpenAI Codex",
+        "date": "2026-09-24",
+        "profile": "runtime-materials-acceptance",
+        "comparisons": [
+          {
+            "left": "normal0",
+            "right": "normal",
+            "changedPixels": 229702,
+            "meanAbsoluteChannelDifference": 1.8211909722222221,
+            "maxChannelDifference": 49
+          },
+          {
+            "left": "normal",
+            "right": "specular",
+            "changedPixels": 292357,
+            "meanAbsoluteChannelDifference": 1.2498069444444444,
+            "maxChannelDifference": 167
+          },
+          {
+            "left": "specular",
+            "right": "gloss",
+            "changedPixels": 291580,
+            "meanAbsoluteChannelDifference": 1.2418305555555555,
+            "maxChannelDifference": 222
+          },
+          {
+            "left": "gloss",
+            "right": "roughness",
+            "changedPixels": 191582,
+            "meanAbsoluteChannelDifference": 0.4804777777777778,
+            "maxChannelDifference": 179
+          },
+          {
+            "left": "roughness",
+            "right": "environment",
+            "changedPixels": 408613,
+            "meanAbsoluteChannelDifference": 13.756261111111112,
+            "maxChannelDifference": 232
+          },
+          {
+            "left": "environment",
+            "right": "metal",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "metal",
+            "right": "workflow-off",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "workflow-off",
+            "right": "workflow-on",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "metal",
+            "right": "metal-off",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "metal-off",
+            "right": "mirror",
+            "changedPixels": 405487,
+            "meanAbsoluteChannelDifference": 44.86803472222222,
+            "maxChannelDifference": 216
+          },
+          {
+            "left": "mirror",
+            "right": "mirror-off",
+            "changedPixels": 405487,
+            "meanAbsoluteChannelDifference": 44.86803472222222,
+            "maxChannelDifference": 216
+          },
+          {
+            "left": "mirror-off",
+            "right": "parallax",
+            "changedPixels": 339191,
+            "meanAbsoluteChannelDifference": 9.353539583333333,
+            "maxChannelDifference": 226
+          },
+          {
+            "left": "parallax",
+            "right": "relief",
+            "changedPixels": 220037,
+            "meanAbsoluteChannelDifference": 4.96891875,
+            "maxChannelDifference": 202
+          },
+          {
+            "left": "relief8",
+            "right": "relief48",
+            "changedPixels": 109625,
+            "meanAbsoluteChannelDifference": 0.35300694444444447,
+            "maxChannelDifference": 152
+          },
+          {
+            "left": "relief48",
+            "right": "depth-zero",
+            "changedPixels": 339367,
+            "meanAbsoluteChannelDifference": 9.40833125,
+            "maxChannelDifference": 229
+          },
+          {
+            "left": "depth-fade",
+            "right": "depth-return",
+            "changedPixels": 316244,
+            "meanAbsoluteChannelDifference": 7.989488888888889,
+            "maxChannelDifference": 222
+          },
+          {
+            "left": "legacy",
+            "right": "legacy-return",
+            "changedPixels": 0,
+            "meanAbsoluteChannelDifference": 0.0,
+            "maxChannelDifference": 0
+          },
+          {
+            "left": "model-style-off",
+            "right": "model-style-on",
+            "changedPixels": 11614,
+            "meanAbsoluteChannelDifference": 3.170648611111111,
+            "maxChannelDifference": 246
+          },
+          {
+            "left": "water-legacy",
+            "right": "water-hdr-msaa",
+            "changedPixels": 230570,
+            "meanAbsoluteChannelDifference": 5.9849875,
+            "maxChannelDifference": 131
+          },
+          {
+            "left": "water-hdr-msaa",
+            "right": "water-waves",
+            "changedPixels": 228167,
+            "meanAbsoluteChannelDifference": 4.007990972222222,
+            "maxChannelDifference": 109
+          },
+          {
+            "left": "water-waves",
+            "right": "water-tint",
+            "changedPixels": 230420,
+            "meanAbsoluteChannelDifference": 2.7321423611111113,
+            "maxChannelDifference": 49
+          },
+          {
+            "left": "water-tint",
+            "right": "water-reflection",
+            "changedPixels": 230581,
+            "meanAbsoluteChannelDifference": 5.2843631944444445,
+            "maxChannelDifference": 93
+          },
+          {
+            "left": "dm6",
+            "right": "external-dm6",
+            "changedPixels": 479945,
+            "meanAbsoluteChannelDifference": 15.132646527777778,
+            "maxChannelDifference": 239
+          }
+        ],
+        "screenshotSHA256": {
+          "legacy": "6c08a411733d5aeeeca71a90b89c8b5e3b73df01093df12bbf240bfbad9ff7c5",
+          "normal0": "56ae507d0ee0d840385d251535d73d72530f253a21640051ce45cf15580b7fe7",
+          "normal": "84b350554a10815f9fce0f21af7f50765b86b5fd63ba6341c7c387f974e1e1ac",
+          "specular": "bf97bda0237d7a24e433d83050b3cbb300495c480f907017782baac1cbc33f1b",
+          "gloss": "f47faa02f696d7810f1623145a80916b189a66ca42e2c8d37ac171a440ca7cb2",
+          "roughness": "dceeb401de81445fa719e4eca9dd14a267934eb5fe59182f62131ffe6f4cadda",
+          "environment": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "metal": "4396089cd7c590a1a6926f057e88ce8ddb873da5175771af970d0f52f5c24b70",
+          "workflow-off": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "workflow-on": "4396089cd7c590a1a6926f057e88ce8ddb873da5175771af970d0f52f5c24b70",
+          "metal-off": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "mirror": "66718b1b8baa993c245f207945a85bd0b571e561d58f2da95596d792d14859f0",
+          "mirror-off": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "parallax": "d6d499147414c9a4f901fe840f1620dd932329fc2241ff519f57bf51c32c4db8",
+          "relief": "7e33a662c169ccac77e84f9457b23948d840f4b2ca352b0bc28c473d6200f036",
+          "relief8": "367915d91b58d57f8b72182ad58afdcb6e339886e3db0ed5eb531262e5f7bcc3",
+          "relief48": "d20efe9e92a57e6da560e054a0fc562b06ede91e381aa337cefae0f8f5bcd63f",
+          "depth-zero": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "depth-fade": "4ae209eeb45f121dd7d2310e33439a35a4a5ddd083cf3c19b56230baf457cc65",
+          "depth-return": "d20efe9e92a57e6da560e054a0fc562b06ede91e381aa337cefae0f8f5bcd63f",
+          "legacy-return": "6c08a411733d5aeeeca71a90b89c8b5e3b73df01093df12bbf240bfbad9ff7c5",
+          "model-style-off": "d20efe9e92a57e6da560e054a0fc562b06ede91e381aa337cefae0f8f5bcd63f",
+          "model-style-on": "20fa83d97d5a30a8b68bb11047d4e91f450f09c8d3c70de5d265e211fbce6ff7",
+          "external": "547f85dd40e7978d7f91e21eb413f400ae53fce632398980fd5078f96b5362b6",
+          "bsp-return": "b3bb1687f0d97541a392dd4e9f33193cd85ba41bd51b5f646bca67df9632218c",
+          "water-legacy": "11a9d5ea76a33156724d645fa24aea8a4ac0239c76e3e2b3ef7bb9c60d70ecba",
+          "water-hdr-msaa": "7d9c173580e260f7a1bafe860d0c3aebd59f3e83b4f23b4fae73281a9f8156e9",
+          "water-waves": "bd0411423baa98a6f3e0d57e5e6f485e0d8fec86a61fa4c979548438986cac04",
+          "water-tint": "89d2054635edd6cefe888635252b58fb5660f62a326590c0cd4cb822a31415c8",
+          "water-reflection": "aa5e43b66c08cc1684188e630ad88eab47b928f098814efdef99e103529e0e93",
+          "water-sdr-msaa": "a6251fc1b6ac090c748642ee9e95d0ed4470a5d0cae919a433a335cc185ece81",
+          "water-sdr-no-msaa": "a7f70ee08ab7e77868692e7ce589f446618e5473a2fd104c7ae68de7124fdfc0",
+          "water-hdr-no-msaa": "39cacb439b61de6f11f99fc91fb23e3cbef2ec0b84f77dff06089ebb2c122728",
+          "water-off": "5b9ef44ce01a52e8b77adfc25e6945fd4be2a07d68d35372e7a27bcb612198fc",
+          "dm6": "156d5c8dc3fdf1f9ae764fd29a60bb4ec162b9c3890401200c98dbfa992789e0",
+          "external-dm6": "e25eba82e231bc711806dfa64f3d2bcb447ec8f4db40c106f6dbf5740021b9e0"
+        }
+      },
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "profile": "material-menus-acceptance",
+      "configuration": "Release",
+      "status": "pass",
+      "scope": "20 native controls, dependencies, presets, save/load and preview/cancel before final missing-environment menu reason",
+      "logSHA256": "4bf6b1402ce67d0cf4ed072f09b5f1f9c4035ac1ecc761a92088ac68f09c13d6",
+      "completionMarker": true,
+      "validationErrors": 0,
+      "screenshots": 1,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "profile": "material-lights-acceptance",
+      "configuration": "Release",
+      "status": "pass",
+      "scope": "Loose .rtlights precedence, cookie and corona effects, exact off-state restore",
+      "logSHA256": "b0a24093856a59e49b7edb33cc9e5dbd897823e303400bf49f756f7e60d69fda",
+      "completionMarker": true,
+      "validationErrors": 0,
+      "screenshots": 5,
+      "images": {
+        "author": "OpenAI Codex",
+        "date": "2026-09-24",
+        "profile": "runtime-material-lights-acceptance",
+        "comparisons": [
+          {
+            "left": "off",
+            "right": "cookies",
+            "changedPixels": 387987,
+            "meanAbsoluteChannelDifference": 8.897483333333334,
+            "maxChannelDifference": 74
+          },
+          {
+            "left": "cookies",
+            "right": "coronas",
+            "changedPixels": 98053,
+            "meanAbsoluteChannelDifference": 4.166511111111111,
+            "maxChannelDifference": 78
+          },
+          {
+            "left": "off",
+            "right": "return",
+            "changedPixels": 0,
+            "meanAbsoluteChannelDifference": 0.0,
+            "maxChannelDifference": 0
+          }
+        ],
+        "screenshotSHA256": {
+          "off": "a3808ece0ebc87b613848407b7eb927bd9b1fdcfa57dc33426bb48cc81cb894d",
+          "cookies": "ddc1ff9fb5e8f35005ebdd21df8a228893aae7ef84a0fb8b498acd5a6166f02b",
+          "coronas": "93c513dff44a6c299ef8dbbb8e6d9579c6ee943f2e50fb844f8eedf0118e2ac4",
+          "return": "a3808ece0ebc87b613848407b7eb927bd9b1fdcfa57dc33426bb48cc81cb894d"
+        }
+      },
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "profile": "material-fallback-acceptance",
+      "configuration": "Release",
+      "status": "pass",
+      "scope": "Final missing-environment fallback logic; world and water images exactly match off state",
+      "logSHA256": "3ff7a7b92f219ed6e5a75967556b0055664da98f9ff3c1f07c6f667e124ff748",
+      "completionMarker": true,
+      "validationErrors": 0,
+      "screenshots": 5,
+      "images": {
+        "author": "OpenAI Codex",
+        "date": "2026-09-24",
+        "profile": "runtime-material-fallback-acceptance",
+        "comparisons": [
+          {
+            "left": "off",
+            "right": "on",
+            "changedPixels": 0,
+            "meanAbsoluteChannelDifference": 0.0,
+            "maxChannelDifference": 0
+          },
+          {
+            "left": "water-off",
+            "right": "water-on",
+            "changedPixels": 0,
+            "meanAbsoluteChannelDifference": 0.0,
+            "maxChannelDifference": 0
+          }
+        ],
+        "screenshotSHA256": {
+          "off": "b28f550dcf521132292654dc89f36efc154003d3e398e5f98324747e5745b525",
+          "on": "b28f550dcf521132292654dc89f36efc154003d3e398e5f98324747e5745b525",
+          "water-off": "8ef5ef5bc0dadf969d018195b3f19a00a3fdb45c63cb88ea6b348cbc05ed15d1",
+          "water-on": "8ef5ef5bc0dadf969d018195b3f19a00a3fdb45c63cb88ea6b348cbc05ed15d1"
+        }
+      },
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "profile": "materials-multiview",
+      "configuration": "Release",
+      "status": "pass",
+      "scope": "0/2/4/0 MVD with HDR/MSAA/SSAO/bloom/shadows, before final emission overlay layout",
+      "logSHA256": "23ce0dce08bf569bfc967af609f48415296a093c1b531ebbbc058da9b4cd3c6d",
+      "completionMarker": true,
+      "validationErrors": 0,
+      "screenshots": 5,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "profile": "materials-release-acceptance",
+      "configuration": "Release",
+      "status": "timeout",
+      "scope": "WIN-IME-001: stopped at SDL window destruction during startup video restart; no map/image acceptance",
+      "logSHA256": "71ec271ebb3da1ad42efe7ee9277345ee2bbb989d025a19d349d467c3a4d978e",
+      "completionMarker": false,
+      "validationErrors": 0,
+      "screenshots": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "profile": "materials-final-release",
+      "configuration": "Release",
+      "status": "timeout",
+      "scope": "WIN-IME-001: stopped at SDL window destruction during startup video restart; no map/image acceptance",
+      "logSHA256": "71ec271ebb3da1ad42efe7ee9277345ee2bbb989d025a19d349d467c3a4d978e",
+      "completionMarker": false,
+      "validationErrors": 0,
+      "screenshots": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "profile": "materials-diagnose",
+      "configuration": "Debug",
+      "status": "timeout",
+      "scope": "WIN-IME-001: stopped at SDL window destruction during startup video restart; no map/image acceptance",
+      "logSHA256": "a2451d6d37c860c4cdc80df51ffa6caa9fb36f45de0fa3a84e22754cf24db34a",
+      "completionMarker": false,
+      "validationErrors": 0,
+      "screenshots": 0,
+      "stderrSHA256": "beb4b7dd950b96f1723bd206e5a768ddb6498c116d7a64bca549b683ed6d1a27"
+    },
+    {
+      "profile": "materials-diagnose2",
+      "configuration": "Debug",
+      "status": "timeout",
+      "scope": "WIN-IME-001: stopped at SDL window destruction during startup video restart; no map/image acceptance",
+      "logSHA256": "a2451d6d37c860c4cdc80df51ffa6caa9fb36f45de0fa3a84e22754cf24db34a",
+      "completionMarker": false,
+      "validationErrors": 0,
+      "screenshots": 0,
+      "stderrSHA256": "2207633f5ecc3cb2d02c2b2aa56bb4158d078aea26104240b3aafe3f1dccd638"
+    },
+    {
+      "profile": "materials-diagnose3",
+      "configuration": "Debug",
+      "status": "timeout",
+      "scope": "WIN-IME-001: stopped at SDL window destruction during startup video restart; no map/image acceptance",
+      "logSHA256": "a2451d6d37c860c4cdc80df51ffa6caa9fb36f45de0fa3a84e22754cf24db34a",
+      "completionMarker": false,
+      "validationErrors": 0,
+      "screenshots": 0,
+      "stderrSHA256": "5b8d441e45b7edb88595225c60c498a148cf6554c6f39e654676a2de16a8ba5a"
+    },
+    {
+      "profile": "materials-diagnose4",
+      "configuration": "Debug",
+      "status": "timeout",
+      "scope": "WIN-IME-001: stopped at SDL window destruction during startup video restart; no map/image acceptance",
+      "logSHA256": "a2451d6d37c860c4cdc80df51ffa6caa9fb36f45de0fa3a84e22754cf24db34a",
+      "completionMarker": false,
+      "validationErrors": 0,
+      "screenshots": 0,
+      "stderrSHA256": "bbd6a5cb0b717fec1c809ba7b06e39e1661372ce800e109c5ceba991494ced6b"
+    },
+    {
+      "profile": "materials-no-startup-reload",
+      "configuration": "Debug",
+      "status": "timeout",
+      "scope": "WIN-IME-001: stopped at SDL window destruction during startup video restart; no map/image acceptance",
+      "logSHA256": "a2451d6d37c860c4cdc80df51ffa6caa9fb36f45de0fa3a84e22754cf24db34a",
+      "completionMarker": false,
+      "validationErrors": 0,
+      "screenshots": 0,
+      "stderrSHA256": "bbd6a5cb0b717fec1c809ba7b06e39e1661372ce800e109c5ceba991494ced6b"
+    },
+    {
+      "profile": "materials-wct",
+      "configuration": "Debug",
+      "status": "timeout",
+      "scope": "WIN-IME-001: stopped at SDL window destruction during startup video restart; no map/image acceptance",
+      "logSHA256": "a2451d6d37c860c4cdc80df51ffa6caa9fb36f45de0fa3a84e22754cf24db34a",
+      "completionMarker": false,
+      "validationErrors": 0,
+      "screenshots": 0,
+      "stderrSHA256": "bbd6a5cb0b717fec1c809ba7b06e39e1661372ce800e109c5ceba991494ced6b"
+    },
+    {
+      "profile": "materials-stack",
+      "configuration": "Debug",
+      "status": "timeout",
+      "scope": "WIN-IME-001: stopped at SDL window destruction during startup video restart; no map/image acceptance",
+      "logSHA256": "a2451d6d37c860c4cdc80df51ffa6caa9fb36f45de0fa3a84e22754cf24db34a",
+      "completionMarker": false,
+      "validationErrors": 0,
+      "screenshots": 0,
+      "stderrSHA256": "bbd6a5cb0b717fec1c809ba7b06e39e1661372ce800e109c5ceba991494ced6b"
+    },
+    {
+      "profile": "materials-ime-recovered-release",
+      "date": "2026-09-24",
+      "configuration": "Release",
+      "status": "pass",
+      "scope": "Final emission UV alignment: 36 material cases, 23 image comparisons, HDR/SDR and MSAA restarts, E1M1/DM6, normal exit 0",
+      "exeSHA256": "1C52E9F4DFD6ADF83CC3417EB3D755B8DE9E48CD57D1E5F8FAE942548A9636D0",
+      "logSHA256": "85371123dfe552c5bbc44ca3dd43a6f08d90e877b439ad342b28fe0d3af24248",
+      "completionMarker": true,
+      "validationErrors": 0,
+      "screenshots": 37,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "author": "OpenAI Codex",
+        "date": "2026-09-24",
+        "profile": "runtime-materials-ime-recovered-release",
+        "comparisons": [
+          {
+            "left": "normal0",
+            "right": "normal",
+            "changedPixels": 229702,
+            "meanAbsoluteChannelDifference": 1.8211909722222221,
+            "maxChannelDifference": 49
+          },
+          {
+            "left": "normal",
+            "right": "specular",
+            "changedPixels": 292357,
+            "meanAbsoluteChannelDifference": 1.2498069444444444,
+            "maxChannelDifference": 167
+          },
+          {
+            "left": "specular",
+            "right": "gloss",
+            "changedPixels": 291580,
+            "meanAbsoluteChannelDifference": 1.2418305555555555,
+            "maxChannelDifference": 222
+          },
+          {
+            "left": "gloss",
+            "right": "roughness",
+            "changedPixels": 191582,
+            "meanAbsoluteChannelDifference": 0.4804777777777778,
+            "maxChannelDifference": 179
+          },
+          {
+            "left": "roughness",
+            "right": "environment",
+            "changedPixels": 408613,
+            "meanAbsoluteChannelDifference": 13.756261111111112,
+            "maxChannelDifference": 232
+          },
+          {
+            "left": "environment",
+            "right": "metal",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "metal",
+            "right": "workflow-off",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "workflow-off",
+            "right": "workflow-on",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "metal",
+            "right": "metal-off",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "metal-off",
+            "right": "mirror",
+            "changedPixels": 405487,
+            "meanAbsoluteChannelDifference": 44.86803472222222,
+            "maxChannelDifference": 216
+          },
+          {
+            "left": "mirror",
+            "right": "mirror-off",
+            "changedPixels": 405487,
+            "meanAbsoluteChannelDifference": 44.86803472222222,
+            "maxChannelDifference": 216
+          },
+          {
+            "left": "mirror-off",
+            "right": "parallax",
+            "changedPixels": 339206,
+            "meanAbsoluteChannelDifference": 9.362450694444444,
+            "maxChannelDifference": 226
+          },
+          {
+            "left": "parallax",
+            "right": "relief",
+            "changedPixels": 220046,
+            "meanAbsoluteChannelDifference": 4.9726076388888885,
+            "maxChannelDifference": 202
+          },
+          {
+            "left": "relief8",
+            "right": "relief48",
+            "changedPixels": 109688,
+            "meanAbsoluteChannelDifference": 0.35332847222222225,
+            "maxChannelDifference": 158
+          },
+          {
+            "left": "relief48",
+            "right": "depth-zero",
+            "changedPixels": 339381,
+            "meanAbsoluteChannelDifference": 9.414368055555556,
+            "maxChannelDifference": 229
+          },
+          {
+            "left": "depth-fade",
+            "right": "depth-return",
+            "changedPixels": 316258,
+            "meanAbsoluteChannelDifference": 7.995525694444445,
+            "maxChannelDifference": 222
+          },
+          {
+            "left": "legacy",
+            "right": "legacy-return",
+            "changedPixels": 0,
+            "meanAbsoluteChannelDifference": 0.0,
+            "maxChannelDifference": 0
+          },
+          {
+            "left": "model-style-off",
+            "right": "model-style-on",
+            "changedPixels": 11614,
+            "meanAbsoluteChannelDifference": 3.170648611111111,
+            "maxChannelDifference": 246
+          },
+          {
+            "left": "water-legacy",
+            "right": "water-hdr-msaa",
+            "changedPixels": 230559,
+            "meanAbsoluteChannelDifference": 5.988518055555556,
+            "maxChannelDifference": 132
+          },
+          {
+            "left": "water-hdr-msaa",
+            "right": "water-waves",
+            "changedPixels": 228145,
+            "meanAbsoluteChannelDifference": 4.0089902777777775,
+            "maxChannelDifference": 108
+          },
+          {
+            "left": "water-waves",
+            "right": "water-tint",
+            "changedPixels": 230419,
+            "meanAbsoluteChannelDifference": 2.7321819444444446,
+            "maxChannelDifference": 49
+          },
+          {
+            "left": "water-tint",
+            "right": "water-reflection",
+            "changedPixels": 230579,
+            "meanAbsoluteChannelDifference": 5.284503472222222,
+            "maxChannelDifference": 94
+          },
+          {
+            "left": "dm6",
+            "right": "external-dm6",
+            "changedPixels": 479552,
+            "meanAbsoluteChannelDifference": 12.61878125,
+            "maxChannelDifference": 233
+          }
+        ],
+        "screenshotSHA256": {
+          "legacy": "6c08a411733d5aeeeca71a90b89c8b5e3b73df01093df12bbf240bfbad9ff7c5",
+          "normal0": "56ae507d0ee0d840385d251535d73d72530f253a21640051ce45cf15580b7fe7",
+          "normal": "84b350554a10815f9fce0f21af7f50765b86b5fd63ba6341c7c387f974e1e1ac",
+          "specular": "bf97bda0237d7a24e433d83050b3cbb300495c480f907017782baac1cbc33f1b",
+          "gloss": "f47faa02f696d7810f1623145a80916b189a66ca42e2c8d37ac171a440ca7cb2",
+          "roughness": "dceeb401de81445fa719e4eca9dd14a267934eb5fe59182f62131ffe6f4cadda",
+          "environment": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "metal": "4396089cd7c590a1a6926f057e88ce8ddb873da5175771af970d0f52f5c24b70",
+          "workflow-off": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "workflow-on": "4396089cd7c590a1a6926f057e88ce8ddb873da5175771af970d0f52f5c24b70",
+          "metal-off": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "mirror": "66718b1b8baa993c245f207945a85bd0b571e561d58f2da95596d792d14859f0",
+          "mirror-off": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "parallax": "15dfe11afa04d27a5f80ac8a9154b077401aa85f93f5239ea51d1c5d41abf326",
+          "relief": "1dd3f60a9cc5c55f622acd9748236d2e441b6e26e6f90cc0ae4c3ee0559c01b9",
+          "relief8": "d781ec597bae52dfc7b580f668498c1627b6181b6652e64c398ac2e8e631ffa2",
+          "relief48": "04273d8d2129d324fe4bc22f00b30a7e8321357abddf58944cb43cbc875a0308",
+          "depth-zero": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "depth-fade": "4ae209eeb45f121dd7d2310e33439a35a4a5ddd083cf3c19b56230baf457cc65",
+          "depth-return": "04273d8d2129d324fe4bc22f00b30a7e8321357abddf58944cb43cbc875a0308",
+          "legacy-return": "6c08a411733d5aeeeca71a90b89c8b5e3b73df01093df12bbf240bfbad9ff7c5",
+          "model-style-off": "04273d8d2129d324fe4bc22f00b30a7e8321357abddf58944cb43cbc875a0308",
+          "model-style-on": "a260b7e4d04528df658d4203736d431c5915ecac53a75779a3afb81d71d2ac73",
+          "external": "2888e07290d00bf57111e9b5bc0735589b44727f01bf7c9497fb4657c82cc356",
+          "bsp-return": "627b75c2728a112c9c1c47fcd36ef9b50b8e84c30807e8052299cdb30fd595df",
+          "water-legacy": "1a0eeb95054a1ea9b9f96bf85f4913ec6d7ceac29ad97ec2fb239741d6071ee8",
+          "water-hdr-msaa": "6cb03698eeb9f747bf95ffb476e6251664a521a31f025f8ffecfa10fcc09e391",
+          "water-waves": "21b814669159b2441b0663d7ddcd49c0f4e1f85f8e155120f74abdb63fa1617b",
+          "water-tint": "96500815afcafaf45ed0d0bb8c4832da7271389eda04659ab2855cbb4f1f88c7",
+          "water-reflection": "bb276e1cd67273abe3bbef0557b116bb122e49d4bf6ff625c7b0eb6cb851747c",
+          "water-sdr-msaa": "99f74b039095c61a43c4fa64616caf00b039b33ceb39e405d66bd63a3e0c9b3c",
+          "water-sdr-no-msaa": "b8cdffaeb60a35d5b39a8d28a4d26503d7ed8a123a93da5a98649cee86a5f8ea",
+          "water-hdr-no-msaa": "e5a40ee510a2ddc1a651bd73cd19847a079f37a42be65a0ee5bbaac4763af8a5",
+          "water-off": "27ec240608a5a17fcd882f70a5794113070baad2bec91cfede76a01a000a8e8a",
+          "dm6": "1308c297473bf0c16ff0074fa7262b30737185f68ee76553ce41585ce4a680b1",
+          "external-dm6": "9c61a48d9494b5bd7d10524ddf7d2ee3975e5363bb75cfd5fac146f86bb595da"
+        }
+      }
+    },
+    {
+      "profile": "materials-ime-recovered-multiview",
+      "date": "2026-09-24",
+      "configuration": "Release",
+      "status": "pass",
+      "scope": "Final emission overlay layout: 0/2/4/0 MVD with HDR/MSAA/SSAO/bloom/shadows, normal exit 0",
+      "exeSHA256": "1C52E9F4DFD6ADF83CC3417EB3D755B8DE9E48CD57D1E5F8FAE942548A9636D0",
+      "logSHA256": "6374bae0897b59d653efe0c93c70dc23508c7a5c547a3e01caeab2a8d3e7300d",
+      "completionMarker": true,
+      "validationErrors": 0,
+      "screenshots": 5,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stages": [
+        {
+          "mode": 0,
+          "vuidCount": 0,
+          "descriptorInvalidation": false,
+          "screenshots": 1
+        },
+        {
+          "mode": 2,
+          "vuidCount": 0,
+          "descriptorInvalidation": false,
+          "screenshots": 1
+        },
+        {
+          "mode": 4,
+          "vuidCount": 0,
+          "descriptorInvalidation": false,
+          "screenshots": 1
+        },
+        {
+          "mode": 0,
+          "vuidCount": 0,
+          "descriptorInvalidation": false,
+          "screenshots": 1
+        }
+      ],
+      "fixtureNote": "The existing multiview script emits its historical fixture date; actual execution date is recorded in this run."
+    },
+    {
+      "profile": "material-lighting-before",
+      "date": "2026-09-24",
+      "configuration": "Release",
+      "status": "expected-image-failure",
+      "scope": "Expected failure before MAT-STYLE-001: E1M1 neutral materials changed styled textures in SDR/HDR",
+      "exeSHA256": "1C52E9F4DFD6ADF83CC3417EB3D755B8DE9E48CD57D1E5F8FAE942548A9636D0",
+      "logSHA256": "8c0d1e3df19ab6c6c1c2ca57a58b6b5abee6182b9f15123292c798055f0d0ef8",
+      "completionMarker": true,
+      "validationErrors": 0,
+      "screenshots": 9,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "author": "OpenAI Codex",
+        "date": "2026-09-24",
+        "comparisons": [
+          {
+            "hdr": 0,
+            "style": 0,
+            "changedPixels": 7,
+            "maxDifference": 1,
+            "meanDifference": 4.861111111111111e-06
+          },
+          {
+            "hdr": 0,
+            "style": 1,
+            "changedPixels": 471661,
+            "maxDifference": 97,
+            "meanDifference": 42.768818055555556
+          },
+          {
+            "hdr": 1,
+            "style": 0,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "hdr": 1,
+            "style": 1,
+            "changedPixels": 471684,
+            "maxDifference": 97,
+            "meanDifference": 44.67850555555555
+          }
+        ],
+        "screenshots": {
+          "hdr0-style0-materials0": "4ba49750bda01e35d1206dd3168543fe5cd54c90ed5093b5426e1f491b3962d5",
+          "hdr0-style0-materials1": "fb9ab7c02f12c36709abf1152797aa246d6576b0d9c0abf18da1c4c599042721",
+          "hdr0-style1-materials0": "c9c6a884e22a877a0e8aca25c7020d3130b822a28db612b28b795ba6c88a8838",
+          "hdr0-style1-materials1": "6254899d7a459f26160cb92190d6b1d5ca8078e3b8cae501731d09beee0c346e",
+          "hdr1-style0-materials0": "bbd7c82bcc776a5c82a4e7d256a6adfa6f5d0b84b1b157fe6b495142ccb2eb5c",
+          "hdr1-style0-materials1": "bbd7c82bcc776a5c82a4e7d256a6adfa6f5d0b84b1b157fe6b495142ccb2eb5c",
+          "hdr1-style1-materials0": "8569a22a1bd3f53b0c509908b316f812176dbb1d16c86da971a533215b8eeb35",
+          "hdr1-style1-materials1": "34a1c0fbfbb24266a13e491bba3a41dd92a2cbff61d46db98d0b831bac96277d"
+        }
+      }
+    },
+    {
+      "profile": "material-lighting-fixed",
+      "date": "2026-09-24",
+      "configuration": "Release",
+      "status": "pass",
+      "scope": "MAT-STYLE-001: 24 cases / 12 neutral-material comparisons on E1M1, DM4 and DM6 in SDR/HDR with CV styling off/on; normal exit 0",
+      "exeSHA256": "E0B3C8A62AF540C8485083C4D8506385926CCA102E06CCD71E97C53B1BEBB39E",
+      "logSHA256": "19278c3d8616daea012bd640e83313ef05e5e4b2ee691edb1bed663d6db215e0",
+      "completionMarker": true,
+      "validationErrors": 0,
+      "screenshots": 25,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "author": "OpenAI Codex",
+        "date": "2026-09-24",
+        "comparisons": [
+          {
+            "map": "e1m1",
+            "hdr": 0,
+            "style": 0,
+            "changedPixels": 5,
+            "maxDifference": 1,
+            "meanDifference": 3.4722222222222224e-06
+          },
+          {
+            "map": "e1m1",
+            "hdr": 0,
+            "style": 1,
+            "changedPixels": 5,
+            "maxDifference": 1,
+            "meanDifference": 3.4722222222222224e-06
+          },
+          {
+            "map": "e1m1",
+            "hdr": 1,
+            "style": 0,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "map": "e1m1",
+            "hdr": 1,
+            "style": 1,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "map": "dm4",
+            "hdr": 0,
+            "style": 0,
+            "changedPixels": 1,
+            "maxDifference": 1,
+            "meanDifference": 6.944444444444445e-07
+          },
+          {
+            "map": "dm4",
+            "hdr": 0,
+            "style": 1,
+            "changedPixels": 3,
+            "maxDifference": 1,
+            "meanDifference": 2.0833333333333334e-06
+          },
+          {
+            "map": "dm4",
+            "hdr": 1,
+            "style": 0,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "map": "dm4",
+            "hdr": 1,
+            "style": 1,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "map": "dm6",
+            "hdr": 0,
+            "style": 0,
+            "changedPixels": 13,
+            "maxDifference": 1,
+            "meanDifference": 9.027777777777777e-06
+          },
+          {
+            "map": "dm6",
+            "hdr": 0,
+            "style": 1,
+            "changedPixels": 9,
+            "maxDifference": 1,
+            "meanDifference": 6.25e-06
+          },
+          {
+            "map": "dm6",
+            "hdr": 1,
+            "style": 0,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "map": "dm6",
+            "hdr": 1,
+            "style": 1,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          }
+        ],
+        "screenshots": {
+          "e1m1-hdr0-style0-materials0": "349148f6660d368b6480fa78798d88047b79723d9596a4662451a1c665def02b",
+          "e1m1-hdr0-style0-materials1": "c70e6890c6130b6300afbc14d8f556fd3b559473b34f452b96a250eb9c09c279",
+          "e1m1-hdr0-style1-materials0": "7ff02d5d192e432dd693e27989fa32a51fd1f2e2f14acaa1d2448a04ba2927fb",
+          "e1m1-hdr0-style1-materials1": "e75d5e754da93a83b43da2605959258dcfd448f75b8f8f5665b1e81829386042",
+          "e1m1-hdr1-style0-materials0": "bbd7c82bcc776a5c82a4e7d256a6adfa6f5d0b84b1b157fe6b495142ccb2eb5c",
+          "e1m1-hdr1-style0-materials1": "bbd7c82bcc776a5c82a4e7d256a6adfa6f5d0b84b1b157fe6b495142ccb2eb5c",
+          "e1m1-hdr1-style1-materials0": "8569a22a1bd3f53b0c509908b316f812176dbb1d16c86da971a533215b8eeb35",
+          "e1m1-hdr1-style1-materials1": "8569a22a1bd3f53b0c509908b316f812176dbb1d16c86da971a533215b8eeb35",
+          "dm4-hdr0-style0-materials0": "5afc0ce350667af7413e074405e974413cdb5c7438fa8312da8f1d166e494dbf",
+          "dm4-hdr0-style0-materials1": "e1e98b17175d087bbec4b25e0a95cd84367999e9eee9cc0bceab8cfa02bc07b2",
+          "dm4-hdr0-style1-materials0": "017187fc152684976fffec026f60408be5919cbdce4c5e011e6f90bd1cb3c72a",
+          "dm4-hdr0-style1-materials1": "a395bcf04bd14a2f083b713bdf04c69efe8df30786f55159d874f4b89d408ad5",
+          "dm4-hdr1-style0-materials0": "dfa7565cce4ce2dae99dad2cdeae87628eacab61b24eabfd48fbcd9282adeabd",
+          "dm4-hdr1-style0-materials1": "dfa7565cce4ce2dae99dad2cdeae87628eacab61b24eabfd48fbcd9282adeabd",
+          "dm4-hdr1-style1-materials0": "7a1bd44127f4bd40203807469527b9505d7c08c465d0ad09670c4061c0301ba5",
+          "dm4-hdr1-style1-materials1": "7a1bd44127f4bd40203807469527b9505d7c08c465d0ad09670c4061c0301ba5",
+          "dm6-hdr0-style0-materials0": "cbe978a0a4eec694bfdfa6dcb4a1f572abacf4c8908a59442eca4f691a3a40f1",
+          "dm6-hdr0-style0-materials1": "8abd38749f12477982927027ffee9313afc176a9d92e625d19b2a8bfe0e87da0",
+          "dm6-hdr0-style1-materials0": "d8362c6c3682cb697351f3f371e44d885b03c4f00b1d5035591277971ceb4b6f",
+          "dm6-hdr0-style1-materials1": "d52a43c6fa5cfec175133d8c30773d12b8d3086f5f3c4924bb0ee7f04cc41f50",
+          "dm6-hdr1-style0-materials0": "94c276144c40b950bc5f28207e915afe86e3891643b071b5eac9ff7a1c4cd2a6",
+          "dm6-hdr1-style0-materials1": "94c276144c40b950bc5f28207e915afe86e3891643b071b5eac9ff7a1c4cd2a6",
+          "dm6-hdr1-style1-materials0": "0339b9f6c37f527e2be3d5ca243bcb195be5dfdb80c8fdbb74143d5fd202c674",
+          "dm6-hdr1-style1-materials1": "0339b9f6c37f527e2be3d5ca243bcb195be5dfdb80c8fdbb74143d5fd202c674"
+        }
+      }
+    },
+    {
+      "profile": "materials-style-fixed",
+      "date": "2026-09-24",
+      "configuration": "Release",
+      "status": "pass",
+      "scope": "After MAT-STYLE-001: all 36 material cases / 23 image comparisons, HDR/SDR/MSAA restart, E1M1/DM6, normal exit 0",
+      "exeSHA256": "E0B3C8A62AF540C8485083C4D8506385926CCA102E06CCD71E97C53B1BEBB39E",
+      "logSHA256": "460fccca8db9c1d93501b0e0826f5e2d1137f94f77f8efb412fa536b012dc8a1",
+      "completionMarker": true,
+      "validationErrors": 0,
+      "screenshots": 37,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": {
+        "author": "OpenAI Codex",
+        "date": "2026-09-24",
+        "profile": "runtime-materials-style-fixed",
+        "comparisons": [
+          {
+            "left": "normal0",
+            "right": "normal",
+            "changedPixels": 229702,
+            "meanAbsoluteChannelDifference": 1.8211909722222221,
+            "maxChannelDifference": 49
+          },
+          {
+            "left": "normal",
+            "right": "specular",
+            "changedPixels": 292357,
+            "meanAbsoluteChannelDifference": 1.2498069444444444,
+            "maxChannelDifference": 167
+          },
+          {
+            "left": "specular",
+            "right": "gloss",
+            "changedPixels": 291580,
+            "meanAbsoluteChannelDifference": 1.2418305555555555,
+            "maxChannelDifference": 222
+          },
+          {
+            "left": "gloss",
+            "right": "roughness",
+            "changedPixels": 191582,
+            "meanAbsoluteChannelDifference": 0.4804777777777778,
+            "maxChannelDifference": 179
+          },
+          {
+            "left": "roughness",
+            "right": "environment",
+            "changedPixels": 408613,
+            "meanAbsoluteChannelDifference": 13.756261111111112,
+            "maxChannelDifference": 232
+          },
+          {
+            "left": "environment",
+            "right": "metal",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "metal",
+            "right": "workflow-off",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "workflow-off",
+            "right": "workflow-on",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "metal",
+            "right": "metal-off",
+            "changedPixels": 416692,
+            "meanAbsoluteChannelDifference": 18.41499236111111,
+            "maxChannelDifference": 184
+          },
+          {
+            "left": "metal-off",
+            "right": "mirror",
+            "changedPixels": 405487,
+            "meanAbsoluteChannelDifference": 44.86803472222222,
+            "maxChannelDifference": 216
+          },
+          {
+            "left": "mirror",
+            "right": "mirror-off",
+            "changedPixels": 405487,
+            "meanAbsoluteChannelDifference": 44.86803472222222,
+            "maxChannelDifference": 216
+          },
+          {
+            "left": "mirror-off",
+            "right": "parallax",
+            "changedPixels": 339206,
+            "meanAbsoluteChannelDifference": 9.362450694444444,
+            "maxChannelDifference": 226
+          },
+          {
+            "left": "parallax",
+            "right": "relief",
+            "changedPixels": 220046,
+            "meanAbsoluteChannelDifference": 4.9726076388888885,
+            "maxChannelDifference": 202
+          },
+          {
+            "left": "relief8",
+            "right": "relief48",
+            "changedPixels": 109688,
+            "meanAbsoluteChannelDifference": 0.35332847222222225,
+            "maxChannelDifference": 158
+          },
+          {
+            "left": "relief48",
+            "right": "depth-zero",
+            "changedPixels": 339381,
+            "meanAbsoluteChannelDifference": 9.414368055555556,
+            "maxChannelDifference": 229
+          },
+          {
+            "left": "depth-fade",
+            "right": "depth-return",
+            "changedPixels": 316258,
+            "meanAbsoluteChannelDifference": 7.995525694444445,
+            "maxChannelDifference": 222
+          },
+          {
+            "left": "legacy",
+            "right": "legacy-return",
+            "changedPixels": 0,
+            "meanAbsoluteChannelDifference": 0.0,
+            "maxChannelDifference": 0
+          },
+          {
+            "left": "model-style-off",
+            "right": "model-style-on",
+            "changedPixels": 11339,
+            "meanAbsoluteChannelDifference": 0.24877916666666666,
+            "maxChannelDifference": 59
+          },
+          {
+            "left": "water-legacy",
+            "right": "water-hdr-msaa",
+            "changedPixels": 230560,
+            "meanAbsoluteChannelDifference": 5.983994444444445,
+            "maxChannelDifference": 130
+          },
+          {
+            "left": "water-hdr-msaa",
+            "right": "water-waves",
+            "changedPixels": 228137,
+            "meanAbsoluteChannelDifference": 4.007877777777778,
+            "maxChannelDifference": 109
+          },
+          {
+            "left": "water-waves",
+            "right": "water-tint",
+            "changedPixels": 230423,
+            "meanAbsoluteChannelDifference": 2.7322506944444442,
+            "maxChannelDifference": 49
+          },
+          {
+            "left": "water-tint",
+            "right": "water-reflection",
+            "changedPixels": 230579,
+            "meanAbsoluteChannelDifference": 5.284774305555556,
+            "maxChannelDifference": 93
+          },
+          {
+            "left": "dm6",
+            "right": "external-dm6",
+            "changedPixels": 479945,
+            "meanAbsoluteChannelDifference": 15.132672916666667,
+            "maxChannelDifference": 239
+          }
+        ],
+        "screenshotSHA256": {
+          "legacy": "6c08a411733d5aeeeca71a90b89c8b5e3b73df01093df12bbf240bfbad9ff7c5",
+          "normal0": "56ae507d0ee0d840385d251535d73d72530f253a21640051ce45cf15580b7fe7",
+          "normal": "84b350554a10815f9fce0f21af7f50765b86b5fd63ba6341c7c387f974e1e1ac",
+          "specular": "bf97bda0237d7a24e433d83050b3cbb300495c480f907017782baac1cbc33f1b",
+          "gloss": "f47faa02f696d7810f1623145a80916b189a66ca42e2c8d37ac171a440ca7cb2",
+          "roughness": "dceeb401de81445fa719e4eca9dd14a267934eb5fe59182f62131ffe6f4cadda",
+          "environment": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "metal": "4396089cd7c590a1a6926f057e88ce8ddb873da5175771af970d0f52f5c24b70",
+          "workflow-off": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "workflow-on": "4396089cd7c590a1a6926f057e88ce8ddb873da5175771af970d0f52f5c24b70",
+          "metal-off": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "mirror": "66718b1b8baa993c245f207945a85bd0b571e561d58f2da95596d792d14859f0",
+          "mirror-off": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "parallax": "15dfe11afa04d27a5f80ac8a9154b077401aa85f93f5239ea51d1c5d41abf326",
+          "relief": "1dd3f60a9cc5c55f622acd9748236d2e441b6e26e6f90cc0ae4c3ee0559c01b9",
+          "relief8": "d781ec597bae52dfc7b580f668498c1627b6181b6652e64c398ac2e8e631ffa2",
+          "relief48": "04273d8d2129d324fe4bc22f00b30a7e8321357abddf58944cb43cbc875a0308",
+          "depth-zero": "b2fea8bafe22acecccdafe7ae753c028e7ef10c389700e02be98a4a79adc003b",
+          "depth-fade": "4ae209eeb45f121dd7d2310e33439a35a4a5ddd083cf3c19b56230baf457cc65",
+          "depth-return": "04273d8d2129d324fe4bc22f00b30a7e8321357abddf58944cb43cbc875a0308",
+          "legacy-return": "6c08a411733d5aeeeca71a90b89c8b5e3b73df01093df12bbf240bfbad9ff7c5",
+          "model-style-off": "04273d8d2129d324fe4bc22f00b30a7e8321357abddf58944cb43cbc875a0308",
+          "model-style-on": "565039fc4e7fcd6d1735d8557a1d1ac635574ce8554b1e686f0f9e83b0809f6e",
+          "external": "2888e07290d00bf57111e9b5bc0735589b44727f01bf7c9497fb4657c82cc356",
+          "bsp-return": "627b75c2728a112c9c1c47fcd36ef9b50b8e84c30807e8052299cdb30fd595df",
+          "water-legacy": "93e0abfb605f0b32b621eeb11ae5e8c5d41b281c6e1c456d70b4aa8c06c3a2f2",
+          "water-hdr-msaa": "e9fe547fff4e82f1d9eb0a2b45b4c2aa0d2891acb7754ed447a11a4a7c44a77f",
+          "water-waves": "d52f7111cdcd6ccf76e562627fce7ff4491ffbf5a90efea184cf61acb8bb9afd",
+          "water-tint": "452a9b9f87a9bd0401fc091626e73c8aca18e168f8e8e2ae028ca493d1447afa",
+          "water-reflection": "30040ce5855637908d87b14fb50a9f02e5410a21c6642d876be99e111a13761b",
+          "water-sdr-msaa": "eb5b1edaff974dafb2dee30f88c9b30865944b56ce5223566e5d06dc7983419a",
+          "water-sdr-no-msaa": "80e8eb67399e0a32864285389af07f6a189e70ed6a32db86500e2cbbe4570106",
+          "water-hdr-no-msaa": "404bea222a3b67849ccb728e0123dc4302f995af4d1f61dd6568ac540fd6726f",
+          "water-off": "01efc08372f8e99e55b36f4f719eafe3661f9fc33214d0e6e59f1b77a3705d20",
+          "dm6": "156d5c8dc3fdf1f9ae764fd29a60bb4ec162b9c3890401200c98dbfa992789e0",
+          "external-dm6": "3eea63d409029597cddc1f4ef3d6b4c95885c36d3e1d6f32af018503db19012c"
+        }
+      }
+    }
+  ],
+  "hostBlocker": {
+    "id": "WIN-IME-001",
+    "location": "SDL_DestroyWindow -> NtUserDestroyWindow -> CtfImeDestroyThreadMgr -> CoreUICallCreateEndpointHost -> WaitForMultipleObjects",
+    "rendererShutdownComplete": true,
+    "temporaryDiagnosticsRemoved": true,
+    "permissionForInputProcessRestart": "Explicitly approved by AWK on 2026-09-24",
+    "nativeStack": [
+      "NtWaitForMultipleObjects+20",
+      "WaitForMultipleObjectsEx+291",
+      "WaitForMultipleObjects+17",
+      "CoreUICallCreateEndpointHost+32937",
+      "7ff8fcbff3d3",
+      "CoreUICallReceive+17701",
+      "CoreUICallReceive+17234",
+      "MsgRelease+612",
+      "MsgRelease+296",
+      "7ff8d9b0bc24",
+      "tsfGetKeyboardState+124065",
+      "tsfGetKeyboardState+127028",
+      "TextInputClientCreate2+733",
+      "TF_CreateCicLoadWinStaMutex+14824",
+      "TF_CreateCicLoadWinStaMutex+14630",
+      "TF_CreateCicLoadWinStaMutex+14524",
+      "TF_CreateCicLoadWinStaMutex+14597",
+      "TF_CreateCicLoadWinStaMutex+14512",
+      "7ff8d9b0bc24",
+      "tsfGetKeyState+59899",
+      "TextInputServerCreate+20132",
+      "TextInputHostCreate+13108",
+      "TF_CreateInputProcessorProfiles+841",
+      "TF_CanUninitialize+1485",
+      "TF_CanUninitialize+290",
+      "CtfImeDestroyInputContext+4374",
+      "CtfImeDestroyThreadMgr+2071",
+      "CtfImeDestroyThreadMgr+48",
+      "CtfImmCoUninitialize+363",
+      "TF_Notify+1589",
+      "GetLastActivePopup+607",
+      "PostMessageW+2296",
+      "User32InitializeImmEntryTable+7715",
+      "KiUserCallbackDispatcher+36",
+      "NtUserDestroyWindow+20"
+    ],
+    "userLaunchReproduction": {
+      "date": "2026-09-24",
+      "launcher": "Start-Materials.cmd",
+      "result": "First launch stuck in Windows IME/TSF at NtUserDestroyWindow; later launches reported QWCL already running",
+      "recovery": "Terminated three verified Materials-preview processes; OpenSemaphore(qwcl) returned ERROR_FILE_NOT_FOUND",
+      "inputProcessRestartApproved": true
+    },
+    "status": "recovered-current-session",
+    "inputProcessRecovery": {
+      "date": "2026-09-24",
+      "authorized_by": "AWK",
+      "performed_by": "OpenAI Codex",
+      "verifiedExecutable": "C:/Windows/System32/ctfmon.exe",
+      "sessionId": 1,
+      "restartedProcessId": 14256,
+      "recoveredProcessId": 31016,
+      "verification": "Final Release startup, video restarts, 36 material cases, 0/2/4/0 multiview and normal exit pass",
+      "limitation": "Recovery of this Windows session; no engine workaround or permanent OS fix claimed"
+    }
+  },
+  "notVerified": [
+    "NVIDIA, Linux Vulkan and macOS/MoltenVK hardware",
+    "Long-session and comprehensive performance tests",
+    "All-map artwork alignment"
+  ],
+  "excluded": [
+    "Lighting/shadow budget separation",
+    "Secondary camera views and live planar reflections"
+  ],
+  "assets": "material-assets.json",
+  "fixes": [
+    {
+      "id": "MAT-STYLE-001",
+      "date": "2026-09-24",
+      "reported_by": "AWK",
+      "implemented_and_tested_by": "OpenAI Codex",
+      "reported_maps": [
+        "dm4",
+        "dm6"
+      ],
+      "cause": "The material path applied the CV light curve to combined albedo and lighting, unlike the legacy lighting-only style.",
+      "change": "Style diffuse irradiance before albedo multiplication; accumulate reflected energy afterward.",
+      "userConfigChanged": false,
+      "assetPacksChanged": false,
+      "reproduction": {
+        "author": "OpenAI Codex",
+        "date": "2026-09-24",
+        "comparisons": [
+          {
+            "hdr": 0,
+            "style": 0,
+            "changedPixels": 7,
+            "maxDifference": 1,
+            "meanDifference": 4.861111111111111e-06
+          },
+          {
+            "hdr": 0,
+            "style": 1,
+            "changedPixels": 471661,
+            "maxDifference": 97,
+            "meanDifference": 42.768818055555556
+          },
+          {
+            "hdr": 1,
+            "style": 0,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "hdr": 1,
+            "style": 1,
+            "changedPixels": 471684,
+            "maxDifference": 97,
+            "meanDifference": 44.67850555555555
+          }
+        ],
+        "screenshots": {
+          "hdr0-style0-materials0": "4ba49750bda01e35d1206dd3168543fe5cd54c90ed5093b5426e1f491b3962d5",
+          "hdr0-style0-materials1": "fb9ab7c02f12c36709abf1152797aa246d6576b0d9c0abf18da1c4c599042721",
+          "hdr0-style1-materials0": "c9c6a884e22a877a0e8aca25c7020d3130b822a28db612b28b795ba6c88a8838",
+          "hdr0-style1-materials1": "6254899d7a459f26160cb92190d6b1d5ca8078e3b8cae501731d09beee0c346e",
+          "hdr1-style0-materials0": "bbd7c82bcc776a5c82a4e7d256a6adfa6f5d0b84b1b157fe6b495142ccb2eb5c",
+          "hdr1-style0-materials1": "bbd7c82bcc776a5c82a4e7d256a6adfa6f5d0b84b1b157fe6b495142ccb2eb5c",
+          "hdr1-style1-materials0": "8569a22a1bd3f53b0c509908b316f812176dbb1d16c86da971a533215b8eeb35",
+          "hdr1-style1-materials1": "34a1c0fbfbb24266a13e491bba3a41dd92a2cbff61d46db98d0b831bac96277d"
+        }
+      },
+      "regression": {
+        "author": "OpenAI Codex",
+        "date": "2026-09-24",
+        "comparisons": [
+          {
+            "map": "e1m1",
+            "hdr": 0,
+            "style": 0,
+            "changedPixels": 5,
+            "maxDifference": 1,
+            "meanDifference": 3.4722222222222224e-06
+          },
+          {
+            "map": "e1m1",
+            "hdr": 0,
+            "style": 1,
+            "changedPixels": 5,
+            "maxDifference": 1,
+            "meanDifference": 3.4722222222222224e-06
+          },
+          {
+            "map": "e1m1",
+            "hdr": 1,
+            "style": 0,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "map": "e1m1",
+            "hdr": 1,
+            "style": 1,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "map": "dm4",
+            "hdr": 0,
+            "style": 0,
+            "changedPixels": 1,
+            "maxDifference": 1,
+            "meanDifference": 6.944444444444445e-07
+          },
+          {
+            "map": "dm4",
+            "hdr": 0,
+            "style": 1,
+            "changedPixels": 3,
+            "maxDifference": 1,
+            "meanDifference": 2.0833333333333334e-06
+          },
+          {
+            "map": "dm4",
+            "hdr": 1,
+            "style": 0,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "map": "dm4",
+            "hdr": 1,
+            "style": 1,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "map": "dm6",
+            "hdr": 0,
+            "style": 0,
+            "changedPixels": 13,
+            "maxDifference": 1,
+            "meanDifference": 9.027777777777777e-06
+          },
+          {
+            "map": "dm6",
+            "hdr": 0,
+            "style": 1,
+            "changedPixels": 9,
+            "maxDifference": 1,
+            "meanDifference": 6.25e-06
+          },
+          {
+            "map": "dm6",
+            "hdr": 1,
+            "style": 0,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          },
+          {
+            "map": "dm6",
+            "hdr": 1,
+            "style": 1,
+            "changedPixels": 0,
+            "maxDifference": 0,
+            "meanDifference": 0.0
+          }
+        ],
+        "screenshots": {
+          "e1m1-hdr0-style0-materials0": "349148f6660d368b6480fa78798d88047b79723d9596a4662451a1c665def02b",
+          "e1m1-hdr0-style0-materials1": "c70e6890c6130b6300afbc14d8f556fd3b559473b34f452b96a250eb9c09c279",
+          "e1m1-hdr0-style1-materials0": "7ff02d5d192e432dd693e27989fa32a51fd1f2e2f14acaa1d2448a04ba2927fb",
+          "e1m1-hdr0-style1-materials1": "e75d5e754da93a83b43da2605959258dcfd448f75b8f8f5665b1e81829386042",
+          "e1m1-hdr1-style0-materials0": "bbd7c82bcc776a5c82a4e7d256a6adfa6f5d0b84b1b157fe6b495142ccb2eb5c",
+          "e1m1-hdr1-style0-materials1": "bbd7c82bcc776a5c82a4e7d256a6adfa6f5d0b84b1b157fe6b495142ccb2eb5c",
+          "e1m1-hdr1-style1-materials0": "8569a22a1bd3f53b0c509908b316f812176dbb1d16c86da971a533215b8eeb35",
+          "e1m1-hdr1-style1-materials1": "8569a22a1bd3f53b0c509908b316f812176dbb1d16c86da971a533215b8eeb35",
+          "dm4-hdr0-style0-materials0": "5afc0ce350667af7413e074405e974413cdb5c7438fa8312da8f1d166e494dbf",
+          "dm4-hdr0-style0-materials1": "e1e98b17175d087bbec4b25e0a95cd84367999e9eee9cc0bceab8cfa02bc07b2",
+          "dm4-hdr0-style1-materials0": "017187fc152684976fffec026f60408be5919cbdce4c5e011e6f90bd1cb3c72a",
+          "dm4-hdr0-style1-materials1": "a395bcf04bd14a2f083b713bdf04c69efe8df30786f55159d874f4b89d408ad5",
+          "dm4-hdr1-style0-materials0": "dfa7565cce4ce2dae99dad2cdeae87628eacab61b24eabfd48fbcd9282adeabd",
+          "dm4-hdr1-style0-materials1": "dfa7565cce4ce2dae99dad2cdeae87628eacab61b24eabfd48fbcd9282adeabd",
+          "dm4-hdr1-style1-materials0": "7a1bd44127f4bd40203807469527b9505d7c08c465d0ad09670c4061c0301ba5",
+          "dm4-hdr1-style1-materials1": "7a1bd44127f4bd40203807469527b9505d7c08c465d0ad09670c4061c0301ba5",
+          "dm6-hdr0-style0-materials0": "cbe978a0a4eec694bfdfa6dcb4a1f572abacf4c8908a59442eca4f691a3a40f1",
+          "dm6-hdr0-style0-materials1": "8abd38749f12477982927027ffee9313afc176a9d92e625d19b2a8bfe0e87da0",
+          "dm6-hdr0-style1-materials0": "d8362c6c3682cb697351f3f371e44d885b03c4f00b1d5035591277971ceb4b6f",
+          "dm6-hdr0-style1-materials1": "d52a43c6fa5cfec175133d8c30773d12b8d3086f5f3c4924bb0ee7f04cc41f50",
+          "dm6-hdr1-style0-materials0": "94c276144c40b950bc5f28207e915afe86e3891643b071b5eac9ff7a1c4cd2a6",
+          "dm6-hdr1-style0-materials1": "94c276144c40b950bc5f28207e915afe86e3891643b071b5eac9ff7a1c4cd2a6",
+          "dm6-hdr1-style1-materials0": "0339b9f6c37f527e2be3d5ca243bcb195be5dfdb80c8fdbb74143d5fd202c674",
+          "dm6-hdr1-style1-materials1": "0339b9f6c37f527e2be3d5ca243bcb195be5dfdb80c8fdbb74143d5fd202c674"
+        }
+      },
+      "fixtureCorrection": "The first checker rejected the valid dark DM6 baked corridor at std < 8. Visual review confirmed the scene; guard now requires std > 4 and >10% pixels above 8, plus peak >32. Equivalence tolerance remains max 1 and mean <0.01. Existing captures were rechecked with -CheckOnly."
+    }
+  ],
+  "buildHistory": [
+    {
+      "revision": "before MAT-STYLE-001",
+      "releaseSHA256": "1C52E9F4DFD6ADF83CC3417EB3D755B8DE9E48CD57D1E5F8FAE942548A9636D0",
+      "debugSHA256": "1BF2B5CF145C8B9AC301D4686CB87316A6CE91A02EA83961486C4D7A93D5B0DD",
+      "status": "Debug and Release compilation passed; final Release material matrix and multiview regression passed after Windows text-input recovery",
+      "shaders": {
+        "vk_alias_model_frag.spv": "6ed6c55bce3d4e914863c435410bbecb111804d7ab29e4e14aca94468bb4260e",
+        "vk_alias_model_vert.spv": "b381b4d89d3b54e46d1af205409d36691fd7023ce902cf45e4f17a423b250845",
+        "vk_hud_color_frag.spv": "7f446888896bcbc6c2b3f0170e8daeacd32cfd84a988376cf91e6ff87b35f5ce",
+        "vk_hud_color_vert.spv": "119a302d6b0ddd914c2ee5d038467b28945856c659063a89ce4d245206187e95",
+        "vk_hud_image_frag.spv": "c52dc752fddbe4d4c65fa9859a7bd517f0c2460e2c0de7f2d39bbcfb24ec6259",
+        "vk_hud_image_vert.spv": "697b842fdf774c2aafcce80bcb5239201fad27f337a02bc3520c4f4852e0fb74",
+        "vk_post_process_frag.spv": "043759688bf9918c3b327ce203b713bb5dd06b9db3852f1ef0263869161ff7b3",
+        "vk_post_process_vert.spv": "edca3820ac0d918f72ccf3b507e7f74d1cdcb1e21e2df2bf5a6692f9eceb8ae8",
+        "vk_shadow_frag.spv": "6cbcf7217a996b820298a62b34aa0de742f8ca181c50d1fa2b29c757c269919e",
+        "vk_shadow_vert.spv": "2b5eca1b2a8d6b826a66c944d63895f04570c0545f3b5b4a63dac79d1a9a0730",
+        "vk_sprite3d_frag.spv": "e46df0267b8eb510879f57652bbe839c4f4f57e65db94dc8991a51cc858eb5be",
+        "vk_sprite3d_vert.spv": "dfdc1b200803f4ffa387ce94a85b8c70a239e961e05ac7acf6cf05fdc47b84ad",
+        "vk_world_alpha_textured_frag.spv": "94595e3370f8385f1b3466e13c490f051f5e4e25fee23771397b528b86546a9c",
+        "vk_world_alpha_textured_vert.spv": "56645c4994bb3624bc0f3cdd352bc11e6a5174c1d9a76086c3bd3380d5dac0df",
+        "vk_world_flat_frag.spv": "a6ebc4baecce4a2e731a94ab19e9b62183dd0587f09ad78e7b55bccc26b68c39",
+        "vk_world_flat_vert.spv": "002ada5c22fea6127127effd4278253409dd9ec2161cc9ba62e92ce5111fa649",
+        "vk_world_lightmapped_frag.spv": "1d5a7ae527f28b4508b10bab987c22d6563dce86c294b394de1bbf368377b039",
+        "vk_world_lightmapped_vert.spv": "38cb8766c896c21069df6fdc84b887ef5e0eaedc5107c19027f231fd40579dd7",
+        "vk_world_normals_frag.spv": "66968a074b4b530445be2196732749e8e90b012a4b61af3404a1fe549db4ada2",
+        "vk_world_normals_vert.spv": "ecde373808c4483787ce7e437963ea417aa27b241fac67800588b51c078f5596",
+        "vk_world_outline_frag.spv": "747a331b5bbc01bc3a8b7ac6235b2d07f9b50187ce55032379c347ea9ad3a45a",
+        "vk_world_overlay_frag.spv": "cddee47c0739c225554cf5b3b7619d6beb0887701e4d86ac8e9d61a3db99f10a",
+        "vk_world_overlay_vert.spv": "c653055d0014133a24c84ae7e9502897700e3a9e094b61176771b8a9a0a3c15e",
+        "vk_world_textured_frag.spv": "f23fc84c66a5d35e803f176fa1e4c6a95bf9f5d3020c0e67ca6615c5d7df4773",
+        "vk_world_textured_vert.spv": "406875845fbeb03c9b49dcef3f9f030a70db34a928ca27263fc2a85fd1035ad6"
+      },
+      "spirv_validation": "All 25 modules pass spirv-val --target-env vulkan1.0"
+    }
+  ]
+}

@@ -406,7 +406,7 @@ texture_ref R_LoadTexturePixels(byte *data, const char *identifier, int width, i
 		}
 	}
 
-	if ((mode & TEX_ALPHA) && (mode & TEX_PREMUL_ALPHA)) {
+	if ((mode & TEX_ALPHA) && (mode & TEX_PREMUL_ALPHA) && !(mode & TEX_DATA)) {
 		R_ImagePreMultiplyAlpha(data, width, height, mode & TEX_ZERO_ALPHA);
 	}
 
@@ -543,7 +543,7 @@ static void R_Upload32(gltexture_t* glt, unsigned *data, int width, int height, 
 		R_TextureUtil_Brighten32(newdata, width * height * 4);
 	}
 
-	if (R_UseVulkan() && (mode & TEX_ALPHA) && !(mode & TEX_PREMUL_ALPHA)) {
+	if (R_UseVulkan() && (mode & TEX_ALPHA) && !(mode & (TEX_PREMUL_ALPHA|TEX_DATA))) {
 		R_ImagePreMultiplyAlpha(newdata, width, height, mode & TEX_ZERO_ALPHA);
 		mode |= TEX_PREMUL_ALPHA;
 	}

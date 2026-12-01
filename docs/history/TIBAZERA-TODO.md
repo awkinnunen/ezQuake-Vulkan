@@ -11,6 +11,48 @@ the current raster-focused work; RT remains paused at the user's request.
 
 ## Next raster work
 
+### Materials, water and external lights (2026-09-24)
+
+User scope and exclusions: AWK. Implementation/tests: OpenAI Codex.
+See [Materials and water](../MATERIALS.md) and its linked original design.
+
+- [x] MAT-00: pin/download local Hemebond material/light packs and CC0 panorama;
+  preserve diffuse/config assets and source/conversion provenance.
+- [x] MAT-01: numerical sidecar channels, authoring import, fallback textures and
+  per-frame descriptors; avoid alpha premultiplication of packed data.
+- [x] MAT-02: normal/bump, specular/gloss for BSP, brushes and optional MDL skins.
+- [x] MAT-03: bounded .rtlights parser, styles/flags, cookies, coronas and scales.
+  Illumination remains coupled to the existing 8 selected shadow-light slots.
+- [x] MAT-05: GGX metal/rough response, static environment and explicit static
+  mirror materials. Existing baked lighting is preserved as a hybrid input.
+- [x] MAT-06: parallax and bounded relief with distance/grazing fades.
+- [x] MAT-07: opaque-view water refraction, procedural waves, tint and static
+  Fresnel reflection; preserve colour/depth across the continuation pass.
+- [x] MAT-09A: native menu/help/dependencies, preset serialization and local
+  preview preset. Original controls/default values remain intact.
+- [x] MAT-STYLE-001: preserve wall texture detail when Surface materials and
+  styled lighting are combined. Apply the style to light before albedo; verify
+  neutral-material equivalence on E1M1, DM4 and DM6 in SDR/HDR with styling on/off.
+- [ ] MAT-QA: additional NVIDIA, Linux and macOS/MoltenVK runtime tests; longer
+  gameplay/performance tests and artwork alignment review across all maps.
+- [x] MAT-QA-WINDOWS: final 36-case Release matrix passes after AWK-authorized
+  ctfmon restart recovered WIN-IME-001 on this Windows session. This validates
+  the final emission-UV alignment, HDR/SDR and MSAA video restarts and normal exit.
+  The final 0/2/4/0 multiview regression also passes without validation errors.
+  Earlier Debug material and Release menu/cookie/fallback tests also passed.
+- [ ] MAT-ASSETS: redistribution clearance and broader authored metal/rough/model
+  coverage. Local third-party packs are excluded from public distribution.
+- [ ] MAT-POLISH: depth-aware water absorption/foreground rejection, ripple events,
+  specular antialiasing and GGX-prefiltered environment radiance, if desired later.
+
+Explicitly excluded at AWK's request: MAT-03's lighting-budget split/clustered
+lighting, MAT-04's secondary-view system/captured probes and MAT-08's planar
+reflection cameras. No extra camera has been introduced. Realtime external
+lighting still has the existing candidate/selection limits and possible camera-
+dependent light changes. First-person weapon materials retain legacy lighting.
+
+### Existing raster work
+
 - [x] SHADOW-003: fix DM6 Baked with shadows darkening as the player moves
   with larger Map light radius. Preserve baked world occlusion; add only entity
   occlusion in mode 1. Dynamic lights and Realtime mode retain world casters.
@@ -70,6 +112,9 @@ OpenAI Codex at the user's request. See [UNIFIED-MENUS.md](UNIFIED-MENUS.md).
 - [x] Native Local Arena owns new-game setup/start; native in-game Bots handles
   current-match requests without leaving for the main menu. KTX availability uses
   server-advertised capability and works over an ordinary remote client connection.
+- [x] ARENA-FRIENDS-001: merge Friends into Local Arena; keep native new-game,
+  current-game invitation and join groups. Preserve confirmation, contextual
+  disabled actions, in-game return navigation and legacy menu commands.
 - [x] Preserve explicit legacy full-config import and key-map preview.
 - [ ] Extend category preset editing to HUD/audio and richer control profiles.
   Those categories currently retain their existing settings and full-config saving.

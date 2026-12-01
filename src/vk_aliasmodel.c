@@ -25,6 +25,7 @@ of the License, or (at your option) any later version.
 #include "tr_types.h"
 #include "vk_local.h"
 #include "competitive_visuals.h"
+#include "vk_materials.h"
 #include "vk_shadows.h"
 
 extern const unsigned char vk_alias_model_vert_spv[];
@@ -191,7 +192,7 @@ static qbool VK_AliasCreatePipeline(int blendMode)
 	VkPipelineLayoutCreateInfo pipelineLayoutInfo;
 	VkGraphicsPipelineCreateInfo pipelineInfo;
 	VkDescriptorSetLayout descriptorSetLayout;
-	VkDescriptorSetLayout cvLayouts[2];
+	VkDescriptorSetLayout cvLayouts[3];
 	VkPipeline* pipeline =
 		blendMode == VK_ALIAS_BLEND_SHADOW ? &aliasShadowPipeline :
 		blendMode == VK_ALIAS_BLEND_ADDITIVE ? &aliasAdditivePipeline :
@@ -342,8 +343,8 @@ static qbool VK_AliasCreatePipeline(int blendMode)
 
 		VK_InitialiseStructure(pipelineLayoutInfo);
 		pipelineLayoutInfo.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
-		pipelineLayoutInfo.setLayoutCount = 2;
-		cvLayouts[0] = descriptorSetLayout; cvLayouts[1] = VK_CVLayout();
+		pipelineLayoutInfo.setLayoutCount = 3;
+		cvLayouts[0] = descriptorSetLayout; cvLayouts[1] = VK_CVLayout();cvLayouts[2]=VK_MaterialLayout();
 		pipelineLayoutInfo.pSetLayouts = cvLayouts;
 		pipelineLayoutInfo.pushConstantRangeCount = 1;
 		pipelineLayoutInfo.pPushConstantRanges = &pushConstantRange;
@@ -868,7 +869,14 @@ void VK_RenderAliasModels(qbool postscene)
 				lastPipeline = pipeline;
 			}
 		}
-		VK_CVBind(commandBuffer, aliasPipelineLayout, 1, &draw->cv);
+		{
+   cv_params_t params=draw->cv;VkDescriptorSet materialSet=VK_MaterialSet(texture);
+   VK_MaterialParams(&params,draw->cv.modelview);
+   // Weapon depth is compressed; keep its legacy lighting until depth reconstruction supports it.
+   if(draw->weapon>0)params.mat0[0]=0;
+   VK_CVBind(commandBuffer,aliasPipelineLayout,1,&params);
+   vkCmdBindDescriptorSets(commandBuffer,VK_PIPELINE_BIND_POINT_GRAPHICS,aliasPipelineLayout,2,1,&materialSet,0,NULL);
+  }
 		vkCmdPushConstants(commandBuffer, aliasPipelineLayout, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(push), &push);
 		vkCmdDraw(commandBuffer, draw->vertexCount, 1, draw->firstVertex, 0);
 		++submitted;

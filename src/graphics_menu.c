@@ -44,8 +44,8 @@ static qbool SafeName(const char *s){int i;if(!*s||strlen(s)>48)return false;for
 static void Add(setting s,int group){if(!s.cvar||Find(s.cvar->name)>=0||optionCount>=GFX_MAX)return;s.advanced=false;if(s.type==stt_num&&(!*s.cvar->string||strchr(s.cvar->string,' ')))s.type=stt_string;if(s.type==stt_bool&&(atof(s.cvar->defaultvalue)>1||s.cvar->value>1)){s.type=stt_num;s.min=0;s.max=max(1,s.cvar->value);s.step=1;}if(s.type==stt_num){float def=(float)atof(s.cvar->defaultvalue);s.min=min(s.min,min(def,s.cvar->value));s.max=max(s.max,max(def,s.cvar->value));}options[optionCount].row=s;options[optionCount].section=addingSection;options[optionCount++].category=group;}
 static int CVCategory(const char *group){
  if(!strcmp(group,"Bloom")||!strcmp(group,"Scene image")||!strcmp(group,"Antialiasing / filtering"))return 1;
- if(!strcmp(group,"Ambient shading")||!strcmp(group,"Light and shadow maps"))return 3;
- if(!strcmp(group,"Surface decoration"))return 2;return 6;
+ if(!strcmp(group,"Ambient shading")||!strcmp(group,"Light and shadow maps")||!strcmp(group,"External map lights"))return 3;
+ if(!strcmp(group,"Surface decoration")||!strcmp(group,"Materials")||!strcmp(group,"Water and reflections"))return 2;return 6;
 }
 static int OriginalCategory(const char *group){
  if(!strcmp(group,"Field Of View"))return 7;if(!strcmp(group,"Player & Weapon Model"))return 4;
@@ -59,9 +59,9 @@ static const char *Policy(const setting *s){
  }return NULL;
 }
 static void Ensure(void){
- setting cv[100];int i,n,group=2;
+ setting cv[160];int i,n,group=2;
  if(initialized)return;initialized=true;
- n=CV_NativeSettings(cv,100);
+ n=CV_NativeSettings(cv,160);
  for(i=0;i<n;++i){if(cv[i].type==stt_separator){addingSection=cv[i].label;group=CVCategory(cv[i].label);}else Add(cv[i],group);}
  group=2;
  for(i=0;i<originalCount;++i){setting s=original[i];if(s.type==stt_separator){addingSection=s.label;group=OriginalCategory(s.label);}else if(s.cvar&&strcmp(s.cvar->name,"menu_advanced"))Add(s,group);}

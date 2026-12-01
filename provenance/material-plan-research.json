@@ -1,0 +1,80 @@
+{
+  "date": "2026-09-24",
+  "status": "planning-only",
+  "requested_by": "AWK",
+  "researched_and_written_by": "OpenAI Codex",
+  "engine_baseline": "1cb04809fe61905667565f5d7a741395db2bb564",
+  "active_game_data_modified": false,
+  "runtime_features_implemented": false,
+  "audit_location": "workspace outputs/ezquake-vulkan-dev/cache/material-plan-audit (outside public checkout)",
+  "audited_archives": [
+    {
+      "author": "hemebond and resource contributors; full rights/credits audit pending",
+      "file": "tex-hemebond-v0.6.pk3",
+      "url": "https://github.com/hemebond/quake-textures/releases/download/v0.6/tex-hemebond-v0.6.pk3",
+      "source_commit": "4eb448c1511425e23911d66157ad805eb01780d0",
+      "bytes": 3700806,
+      "sha256": "a9567b6bca59387eaaeabe125ba5327749261d39d201344b45dff468d80881f9",
+      "archive_entries": 1207,
+      "image_files": {
+        "bump": {
+          "total": 370,
+          "spatially_varying": 349
+        },
+        "gloss": {
+          "total": 370,
+          "spatially_varying": 109
+        },
+        "normal": {
+          "total": 10,
+          "spatially_varying": 10
+        },
+        "glow": {
+          "total": 80
+        }
+      },
+      "count_method": "Filename suffix; varying means at least one decoded RGB channel has different minimum/maximum. File counts are not unique-material counts.",
+      "readme_or_license_in_archive": false,
+      "redistribution_status": "not assessed; not bundled",
+      "installed_in_game": false
+    },
+    {
+      "author": "hemebond and resource contributors; full rights/credits audit pending",
+      "file": "rtlights_hemebond_v1.0.2.pk3",
+      "url": "https://github.com/hemebond/quake-rtlights/releases/download/v1.0.2/rtlights_hemebond_v1.0.2.pk3",
+      "bytes": 6159470,
+      "sha256": "4e45b664549dbaccd68fa8d496b8380a87354d78b1ff78e451b56adff31b1762",
+      "archive_entries": 147,
+      "rtlights_files": 48,
+      "includes_dm6": true,
+      "readme_in_archive": true,
+      "redistribution_status": "not assessed; not bundled",
+      "installed_in_game": false
+    }
+  ],
+  "other_candidates": [
+    {
+      "name": "QRP v1.00 color/normal pairs",
+      "artifact_audited": false,
+      "status": "original site timed out; named preservation mirrors identified; readmes/channel semantics pending"
+    },
+    {
+      "name": "FCZ QRP gloss addon",
+      "artifact_audited": false,
+      "status": "historical reference only; optional, not a build dependency"
+    },
+    {
+      "name": "Demonvein-Romi/rtlights4quake",
+      "commit": "390b6a5fc58f073709ba5d20ac95ee60a5b2e777",
+      "tree_rtlights_files": 32,
+      "dm1_to_dm6_files_found": false,
+      "artifact_audited": false
+    },
+    {
+      "name": "Poly Haven / ambientCG",
+      "status": "generic PBR reference sources; no individual assets selected"
+    }
+  ],
+  "phase": "Historical pre-implementation research snapshot",
+  "implementation_record": "materials-validation.json"
+}

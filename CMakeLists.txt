@@ -487,7 +487,7 @@ if(RENDERER_VULKAN)
         add_custom_command(
                 OUTPUT ${output_file}
                 COMMAND ${GLSLANG_VALIDATOR} -V ${source_file} -o ${output_file}
-                DEPENDS ${source_file} ${VULKAN_SHADER_DIR}/vk_world_push.glsl ${VULKAN_SHADER_DIR}/vk_world_flags.h ${VULKAN_SHADER_DIR}/vk_skybox_uv.glsl ${VULKAN_SHADER_DIR}/vk_alias_lighting.glsl ${VULKAN_SHADER_DIR}/vk_competitive.glsl ${VULKAN_SHADER_DIR}/vk_hdr.glsl ${VULKAN_SHADER_DIR}/vk_shadows.glsl ${VULKAN_SHADER_DIR}/vk_shadow_face.glsl
+                DEPENDS ${source_file} ${VULKAN_SHADER_DIR}/vk_world_push.glsl ${VULKAN_SHADER_DIR}/vk_world_flags.h ${VULKAN_SHADER_DIR}/vk_skybox_uv.glsl ${VULKAN_SHADER_DIR}/vk_alias_lighting.glsl ${VULKAN_SHADER_DIR}/vk_competitive.glsl ${VULKAN_SHADER_DIR}/vk_hdr.glsl ${VULKAN_SHADER_DIR}/vk_materials.glsl ${VULKAN_SHADER_DIR}/vk_shadows.glsl ${VULKAN_SHADER_DIR}/vk_shadow_face.glsl
                 COMMENT "Compiling Vulkan shader ${source_file}"
                 VERBATIM
         )
@@ -504,6 +504,7 @@ if(RENDERER_VULKAN)
     add_vulkan_shader(vulkan_spirv_shaders ${VULKAN_SHADER_DIR}/vk_world_textured.vert vk_world_textured_vert.spv)
     add_vulkan_shader(vulkan_spirv_shaders ${VULKAN_SHADER_DIR}/vk_world_textured.frag vk_world_textured_frag.spv)
     add_vulkan_shader(vulkan_spirv_shaders ${VULKAN_SHADER_DIR}/vk_world_overlay.frag vk_world_overlay_frag.spv)
+    add_vulkan_shader(vulkan_spirv_shaders ${VULKAN_SHADER_DIR}/vk_world_overlay.vert vk_world_overlay_vert.spv)
     add_vulkan_shader(vulkan_spirv_shaders ${VULKAN_SHADER_DIR}/vk_world_lightmapped.vert vk_world_lightmapped_vert.spv)
     add_vulkan_shader(vulkan_spirv_shaders ${VULKAN_SHADER_DIR}/vk_world_lightmapped.frag vk_world_lightmapped_frag.spv)
     add_vulkan_shader(vulkan_spirv_shaders ${VULKAN_SHADER_DIR}/vk_world_alpha_textured.vert vk_world_alpha_textured_vert.spv)
@@ -550,6 +551,8 @@ if(RENDERER_VULKAN)
             ${SOURCE_DIR}/vk_competitive.c
             ${SOURCE_DIR}/vk_world.c
             ${SOURCE_DIR}/vk_shadows.c
+            ${SOURCE_DIR}/vk_materials.c
+            ${SOURCE_DIR}/rtlights.c
             ${vulkan_renderer_headers}
     )
     source_group(TREE ${SOURCE_DIR} PREFIX "Source Files/vulkan" FILES ${vulkan_renderer})

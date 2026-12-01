@@ -81,6 +81,14 @@ Local Arena prepares a new game: map, mode, deathmatch rules, initial bot count 
 skill. Start new local game explicitly replaces the current session. Editing setup
 values has no effect on an already running match. The map picker uses native widgets.
 
+ARENA-FRIENDS-001 (2026-09-25) combines Friends into that same Local Arena page.
+Below new-game setup are current-game invitation controls (open, copy, close,
+rotate and guest management), then joining and invitation-link registration.
+The separate main-menu Friends entry is removed. Escape > Local Arena / invitations
+and the compatible `menu_friends` command focus this section directly. Back from
+the in-game shortcut returns to match controls. Confirmation is still required
+before joining or replacing an invitation.
+
 While playing, Escape > Bots handles adding/removing bots and selecting the skill of
 new bots. Ready, Break, Join, Observe, Disconnect and Options remain in the in-game
 menu. The KTX path works for both the embedded local server and an online server.

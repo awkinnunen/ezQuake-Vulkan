@@ -1,11 +1,20 @@
+> Updated 2026-09-25: Friends is integrated into Local Arena; see
+> [the menu guide](history/UNIFIED-MENUS.md) and [active TODO](history/TIBAZERA-TODO.md).
+
 > Updated 2026-09-15: the current native menu/preset behavior is documented in
-> [Unified menus](history/UNIFIED-MENUS.md). Graphics presets contain 170 values;
+> [Unified menus](history/UNIFIED-MENUS.md). Graphics presets originally contained
+> 170 values; the 2026-09-24 material update adds 20;
 > Quick WASD is default; Quick ESDF and nQuake are alternatives. Earlier menu coordinates and the
 > 53-setting profile counts below are historical. Use the current
 > [TODO](history/TIBAZERA-TODO.md) and
 > [validation evidence](../provenance/unified-menus-validation.json).
 
 # Next work
+
+Material maps, parallax/relief, static reflections, water refraction and bounded
+`.rtlights` support are implemented; see [Materials and water](MATERIALS.md).
+The active TODO records completed work, hardware gates and the user's exclusions:
+no lighting-budget split and no secondary camera views.
 
 Current Linux/macOS implementation and remaining hardware/network tester gates
 are tracked under **Native Unix distribution** in

@@ -50,6 +50,9 @@ layout(location = 8) in vec3 cvPosition;
 layout(location = 9) in float cvUp;
 
 layout(location = 0) out vec4 fragColour;
+#define MATERIAL_ALIAS
+#define MATERIAL_SET 2
+#include "vk_materials.glsl"
 
 void shadeScene()
 {
@@ -87,6 +90,11 @@ void shadeScene()
 	else {
 		fragColour = vec4(cvLighting(pushConstants.weapon<.5?shadowLighting(inColor.rgb):inColor.rgb, true), inColor.a);
 	}
+ if(inMode<.5 && inTextured>.5 && matAvailable(inTexCoord)) {
+  vec2 uv=matUV(inTexCoord);vec4 albedo=texture(modelTextureMode[texIndex],uv);
+  vec3 shaded=matShade(uv,albedo.rgb,inColor.rgb);
+  fragColour.rgb=mix(hdrMaterial(albedo.rgb),shaded,max(inMinLumaMix,albedo.a));
+ }
 	// Surface-bound, nonanimated and capped. CPU disables it for powerups.
 	fragColour.rgb += cvRim(cvNormal,cvPosition,cvUp);
 }

@@ -29,6 +29,7 @@ of the License, or (at your option) any later version.
 #include "tr_types.h"
 #include "vk_local.h"
 #include "competitive_visuals.h"
+#include "vk_materials.h"
 #include "vk_shadows.h"
 
 extern const unsigned char vk_world_flat_vert_spv[];
@@ -36,6 +37,8 @@ extern const unsigned int vk_world_flat_vert_spv_len;
 extern const unsigned char vk_world_flat_frag_spv[];
 extern const unsigned int vk_world_flat_frag_spv_len;
 extern const unsigned char vk_world_textured_vert_spv[];
+extern const unsigned char vk_world_overlay_vert_spv[];
+extern const unsigned int vk_world_overlay_vert_spv_len;
 extern const unsigned int vk_world_textured_vert_spv_len;
 extern const unsigned char vk_world_textured_frag_spv[];
 extern const unsigned int vk_world_textured_frag_spv_len;
@@ -608,7 +611,7 @@ static void VK_WorldQueueSurface(model_t* model, msurface_t* surf, qbool drawfla
 	draw->surfaceType = VK_WorldSurfaceType(surf);
 	draw->textured = !drawflat && VK_TextureReady(texture);
 	draw->lightmapped = draw->textured && !blended && VK_TextureReady(lightmap);
-	draw->blended = blended;
+	draw->blended = blended || (draw->surfaceType == TEXTURE_TURB_WATER && VK_MaterialWaterActive() && !r_fastturb.integer);
 	draw->detail = model->isworldmodel && !(surf->flags & (SURF_DRAWSKY | SURF_DRAWTURB));
 	// GLM gates caustics purely on the per-vertex EZQ_SURFACE_UNDERWATER flag
 	// (draw_world.fragment.glsl), not on a per-model/per-surface CPU decision
@@ -891,7 +894,7 @@ static qbool VK_WorldCreateTexturedPipeline(void)
 	if (descriptorSetLayout == VK_NULL_HANDLE) {
 		return false;
 	}
-	descriptorSetLayouts[0] = descriptorSetLayout;
+	descriptorSetLayouts[0] = VK_MaterialLayout();
 	descriptorSetLayouts[1] = descriptorSetLayout;
 	descriptorSetLayouts[2] = descriptorSetLayout;
 	descriptorSetLayouts[3] = descriptorSetLayout;
@@ -1071,7 +1074,7 @@ static qbool VK_WorldCreateOverlayPipeline(qbool luma)
 	VkPipelineLayoutCreateInfo pipelineLayoutInfo;
 	VkGraphicsPipelineCreateInfo pipelineInfo;
 	VkDescriptorSetLayout descriptorSetLayout;
-	VkDescriptorSetLayout descriptorSetLayouts[2];
+	VkDescriptorSetLayout descriptorSetLayouts[4];
 	VkPipeline* pipeline = luma ? &worldLumaPipeline : &worldFullbrightPipeline;
 
 	if (*pipeline != VK_NULL_HANDLE) {
@@ -1085,7 +1088,9 @@ static qbool VK_WorldCreateOverlayPipeline(qbool luma)
 	descriptorSetLayouts[0] = descriptorSetLayout;
 	descriptorSetLayouts[1] = descriptorSetLayout;
 
-	vertShaderModule = VK_WorldCreateShaderModule(vk_world_textured_vert_spv, vk_world_textured_vert_spv_len);
+	vertShaderModule = VK_WorldCreateShaderModule(vk_world_overlay_vert_spv, vk_world_overlay_vert_spv_len);
+	descriptorSetLayouts[2] = VK_MaterialLayout();
+	descriptorSetLayouts[3] = VK_CVLayout();
 	fragShaderModule = VK_WorldCreateShaderModule(vk_world_overlay_frag_spv, vk_world_overlay_frag_spv_len);
 	if (vertShaderModule == VK_NULL_HANDLE || fragShaderModule == VK_NULL_HANDLE) {
 		if (fragShaderModule != VK_NULL_HANDLE) {
@@ -1132,16 +1137,7 @@ static qbool VK_WorldCreateOverlayPipeline(qbool luma)
 	attributeDescriptions[2].format = VK_FORMAT_R32G32_SFLOAT;
 	attributeDescriptions[2].offset = VK_VBO_FIELDOFFSET(vbo_world_vert_t, detail_coords);
 
-	// vk_world_textured_vert (reused here for the fullbright/luma overlay
-	// pass) gained an "inFlags" location-3 input when r_drawflat_mode
-	// tinted/bright support was added to it -- this pipeline shares that
-	// same shader module but its vertex input state wasn't updated to
-	// match, leaving vkCreateGraphicsPipelines to build a pipeline with an
-	// unbound input at that location. Some AMD/RADV driver versions
-	// silently mis-render instead of failing pipeline creation outright,
-	// which is the likely root cause of a reported bug where world/alias
-	// models render black/translucent and item models lose their texture
-	// entirely under Vulkan.
+	// Match the overlay shader's surface flags as well as its UV inputs.
 	VK_InitialiseStructure(attributeDescriptions[3]);
 	attributeDescriptions[3].binding = 0;
 	attributeDescriptions[3].location = 3;
@@ -1271,7 +1267,7 @@ static qbool VK_WorldCreateAlphaTexturedPipeline(void)
 	VkPipelineDepthStencilStateCreateInfo depthStencil;
 	VkPipelineColorBlendAttachmentState colorBlendAttachment;
 	VkPipelineColorBlendStateCreateInfo colorBlending;
-	VkDynamicState dynamicStates[] = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR, VK_DYNAMIC_STATE_DEPTH_BIAS };
+	VkDynamicState dynamicStates[] = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR, VK_DYNAMIC_STATE_DEPTH_BIAS, VK_DYNAMIC_STATE_BLEND_CONSTANTS };
 	VkPipelineDynamicStateCreateInfo dynamicState;
 	VkPushConstantRange pushConstantRange;
 	VkPipelineLayoutCreateInfo pipelineLayoutInfo;
@@ -1287,7 +1283,7 @@ static qbool VK_WorldCreateAlphaTexturedPipeline(void)
 	if (descriptorSetLayout == VK_NULL_HANDLE) {
 		return false;
 	}
-	descriptorSetLayouts[0] = descriptorSetLayout;
+	descriptorSetLayouts[0] = VK_MaterialLayout();
 	descriptorSetLayouts[1] = descriptorSetLayout;
 	descriptorSetLayouts[2] = descriptorSetLayout;
 	descriptorSetLayouts[3] = descriptorSetLayout;
@@ -1483,7 +1479,7 @@ static qbool VK_WorldCreateLightmappedPipeline(void)
 	if (descriptorSetLayout == VK_NULL_HANDLE) {
 		return false;
 	}
-	descriptorSetLayouts[0] = descriptorSetLayout;
+	descriptorSetLayouts[0] = VK_MaterialLayout();
 	descriptorSetLayouts[1] = descriptorSetLayout;
 	descriptorSetLayouts[2] = descriptorSetLayout;
 	descriptorSetLayouts[3] = descriptorSetLayout;
@@ -2067,7 +2063,7 @@ void VK_DrawWaterSurfaces(void)
 // not cached), so the caller's world bind cache can be invalidated accordingly.
 static qbool VK_WorldDrawOverlay(VkCommandBuffer commandBuffer, const vk_world_draw_t* draw, const vk_world_push_t* push, qbool lumaPipelineReady, qbool fullbrightPipelineReady)
 {
-	VkDescriptorSet descriptorSets[2];
+	VkDescriptorSet descriptorSets[3];
 	VkPipeline pipeline;
 
 	if (!draw || draw->overlayMode == VK_WORLD_OVERLAY_NONE || !VK_TextureReady(draw->overlayTexture)) {
@@ -2088,12 +2084,18 @@ static qbool VK_WorldDrawOverlay(VkCommandBuffer commandBuffer, const vk_world_d
 
 	descriptorSets[0] = VK_TextureDescriptorSet(draw->overlayTexture);
 	descriptorSets[1] = VK_WorldDetailDescriptorSet();
+	descriptorSets[2] = VK_MaterialSet(draw->texture);
 	if (descriptorSets[0] == VK_NULL_HANDLE || descriptorSets[1] == VK_NULL_HANDLE) {
 		return false;
 	}
 
 	vkCmdBindPipeline(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, VK_ShadowScenePipeline(pipeline));
-	vkCmdBindDescriptorSets(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, worldOverlayPipelineLayout, 0, 2, descriptorSets, 0, NULL);
+	vkCmdBindDescriptorSets(commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, worldOverlayPipelineLayout, 0, 3, descriptorSets, 0, NULL);
+	{
+		cv_params_t params;
+		CV_Params(&params);VK_MaterialParams(&params,draw->modelView);
+		VK_CVBind(commandBuffer,worldOverlayPipelineLayout,3,&params);
+	}
 	vkCmdPushConstants(commandBuffer, worldOverlayPipelineLayout, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT, 0, sizeof(*push), push);
 	vkCmdDrawIndexed(commandBuffer, draw->indexCount, 1, draw->firstIndex, 0, 0);
 	return true;
@@ -2249,6 +2251,7 @@ void VK_RenderView(void)
 	int texturedDraws = 0;
 	int lightmappedDraws = 0;
 	int blendedDraws = 0;
+	qbool waterCaptureNeeded = false;
 	int lumaDraws = 0;
 	int fullbrightDraws = 0;
 	qbool texturedPipelineReady = false;
@@ -2300,6 +2303,7 @@ void VK_RenderView(void)
 	}
 
 	R_UploadChangedLightmaps();
+	VK_ShadowCoronas();
 	VK_Prepare3DSprites();
 
 	if (!VK_WorldCreateFlatPipeline()) {
@@ -2310,6 +2314,7 @@ void VK_RenderView(void)
 		texturedDraws += worldDraws[i].textured ? 1 : 0;
 		lightmappedDraws += worldDraws[i].lightmapped ? 1 : 0;
 		blendedDraws += worldDraws[i].blended ? 1 : 0;
+		waterCaptureNeeded |= worldDraws[i].blended && worldDraws[i].textured && worldDraws[i].surfaceType==TEXTURE_TURB_WATER;
 		lumaDraws += worldDraws[i].overlayMode == VK_WORLD_OVERLAY_LUMA ? 1 : 0;
 		fullbrightDraws += worldDraws[i].overlayMode == VK_WORLD_OVERLAY_FULLBRIGHT ? 1 : 0;
 	}
@@ -2435,7 +2440,11 @@ void VK_RenderView(void)
 			}
 			VK_RenderAliasModels(false);
 			VK_Draw3DSprites();
+			if(waterCaptureNeeded)VK_MaterialCapture();
 			VK_WorldSetViewportScissor(commandBuffer);
+			// Model/sprite pipelines can invalidate the dynamic depth-bias value.
+			vkCmdSetDepthBias(commandBuffer,0,0,0);
+			depthBiasActive=false;
 			vkCmdBindVertexBuffers(commandBuffer, 0, 1, &vertexBuffer, &vertexOffset);
 			vkCmdBindIndexBuffer(commandBuffer, indexBuffer, 0, VK_INDEX_TYPE_UINT32);
 			// Alias models/sprites above issued their own pipeline/descriptor-set
@@ -2514,11 +2523,12 @@ void VK_RenderView(void)
 			if (drawBlended) {
 				VkDescriptorSet descriptorSets[3];
 
-				descriptorSets[0] = VK_TextureDescriptorSet(worldDraws[i].texture);
+				descriptorSets[0] = VK_MaterialSet(worldDraws[i].texture);
 				descriptorSets[1] = VK_WorldDetailDescriptorSet();
 				descriptorSets[2] = VK_WorldCausticsDescriptorSet();
 				if (descriptorSets[0] != VK_NULL_HANDLE && descriptorSets[1] != VK_NULL_HANDLE && descriptorSets[2] != VK_NULL_HANDLE) {
 					float blendConstants[4] = { 0.0f, 0.0f, 0.0f, worldDraws[i].alpha };
+					if (worldDraws[i].surfaceType==TEXTURE_TURB_WATER && VK_MaterialWaterActive() && !r_fastturb.integer) blendConstants[3]=1;
 
 					layout = worldAlphaTexturedPipelineLayout;
 					VK_WorldBindIfChanged(commandBuffer, worldAlphaTexturedPipeline, layout, descriptorSets, 3,
@@ -2533,7 +2543,7 @@ void VK_RenderView(void)
 			if (!drawBlended && drawLightmapped) {
 				VkDescriptorSet descriptorSets[4];
 
-				descriptorSets[0] = VK_TextureDescriptorSet(worldDraws[i].texture);
+				descriptorSets[0] = VK_MaterialSet(worldDraws[i].texture);
 				descriptorSets[1] = VK_TextureDescriptorSet(worldDraws[i].lightmap);
 				descriptorSets[2] = VK_WorldDetailDescriptorSet();
 				descriptorSets[3] = VK_WorldCausticsDescriptorSet();
@@ -2550,7 +2560,7 @@ void VK_RenderView(void)
 			if (!drawBlended && !drawLightmapped && drawTextured) {
 				VkDescriptorSet descriptorSets[3];
 
-				descriptorSets[0] = VK_TextureDescriptorSet(worldDraws[i].texture);
+				descriptorSets[0] = VK_MaterialSet(worldDraws[i].texture);
 				descriptorSets[1] = VK_WorldDetailDescriptorSet();
 				descriptorSets[2] = VK_WorldCausticsDescriptorSet();
 				if (descriptorSets[0] != VK_NULL_HANDLE && descriptorSets[1] != VK_NULL_HANDLE && descriptorSets[2] != VK_NULL_HANDLE) {
@@ -2590,7 +2600,10 @@ void VK_RenderView(void)
 				vkCmdSetDepthBias(commandBuffer, depthBiasActive ? -4.0f : 0.0f, 0.0f, depthBiasActive ? -0.125f : 0.0f);
 			}
 
-			VK_CVBind(commandBuffer, layout, 4, NULL);
+			{
+    cv_params_t params;CV_Params(&params);VK_MaterialParams(&params,worldDraws[i].modelView);
+    VK_CVBind(commandBuffer,layout,4,&params);
+   }
 			vkCmdPushConstants(commandBuffer, layout, pushStages, 0, sizeof(push), &push);
 			vkCmdDrawIndexed(commandBuffer, worldDraws[i].indexCount, 1, worldDraws[i].firstIndex, 0, 0);
 			if (VK_WorldDrawOverlay(commandBuffer, &worldDraws[i], &push, lumaPipelineReady, fullbrightPipelineReady)) {

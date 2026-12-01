@@ -123,7 +123,7 @@ setting single_menu_entries[] = {
 	ADDSET_ACTION("Graphics and presets",Graphics_Open,"Adjust graphics and preview named presets without leaving the current server."),
 
 #ifdef WITH_FRIENDS
-	ADDSET_ACTION("Friends / invitations",Friends_Open,"Invite friends to a local game, close invitations, or join a saved link."),
+	ADDSET_ACTION("Local Arena / invitations",Friends_Open,"Open Local Arena at its invitation controls. Invite friends, close invitations, or join a saved link."),
 #endif
 	ADDSET_ACTION("Options", MIng_Options, "Controls, HUD, audio and other client settings."),
 	ADDSET_ACTION("Main Menu", MIng_MainMenu, ""),
@@ -144,7 +144,7 @@ setting ingame_menu_entries[] = {
 	ADDSET_ACTION("Graphics and presets",Graphics_Open,"Adjust graphics and preview named presets without leaving the current server."),
 
 #ifdef WITH_FRIENDS
-	ADDSET_ACTION("Friends / invitations",Friends_Open,"Invite friends to a local game, close invitations, or join a saved link."),
+	ADDSET_ACTION("Local Arena / invitations",Friends_Open,"Open Local Arena at its invitation controls. Invite friends, close invitations, or join a saved link."),
 #endif
 	ADDSET_ACTION("Options", MIng_Options, "Controls, HUD, audio and other client settings."),
 	ADDSET_ACTION("Main Menu", MIng_MainMenu, ""),
@@ -163,7 +163,7 @@ setting democtrl_menu_entries[] = {
 	ADDSET_ACTION("Graphics and presets",Graphics_Open,"Adjust graphics and preview named presets without leaving the current server."),
 
 #ifdef WITH_FRIENDS
-	ADDSET_ACTION("Friends / invitations",Friends_Open,"Invite friends to a local game, close invitations, or join a saved link."),
+	ADDSET_ACTION("Local Arena / invitations",Friends_Open,"Open Local Arena at its invitation controls. Invite friends, close invitations, or join a saved link."),
 #endif
 	ADDSET_ACTION("Options", MIng_Options, "Controls, HUD, audio and other client settings."),
 	ADDSET_ACTION("Main Menu", MIng_MainMenu, ""),
@@ -183,7 +183,7 @@ setting qtv_menu_entries[] = {
 	ADDSET_ACTION("Graphics and presets",Graphics_Open,"Adjust graphics and preview named presets without leaving the current server."),
 
 #ifdef WITH_FRIENDS
-	ADDSET_ACTION("Friends / invitations",Friends_Open,"Invite friends to a local game, close invitations, or join a saved link."),
+	ADDSET_ACTION("Local Arena / invitations",Friends_Open,"Open Local Arena at its invitation controls. Invite friends, close invitations, or join a saved link."),
 #endif
 	ADDSET_ACTION("Options", MIng_Options, "Controls, HUD, audio and other client settings."),
 	ADDSET_ACTION("Main Menu", MIng_MainMenu, ""),
@@ -206,7 +206,7 @@ setting botmatch_menu_entries[] = {
 	ADDSET_ACTION("Graphics and presets",Graphics_Open,"Adjust graphics and preview named presets without leaving the current server."),
 
 #ifdef WITH_FRIENDS
-	ADDSET_ACTION("Friends / invitations",Friends_Open,"Invite friends to a local game, close invitations, or join a saved link."),
+	ADDSET_ACTION("Local Arena / invitations",Friends_Open,"Open Local Arena at its invitation controls. Invite friends, close invitations, or join a saved link."),
 #endif
 	ADDSET_ACTION("Options", MIng_Options, "Controls, HUD, audio and other client settings."),
 	ADDSET_ACTION("Main Menu", MIng_MainMenu, ""),

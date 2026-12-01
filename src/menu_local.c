@@ -6,6 +6,7 @@
 #include "common_draw.h"
 #include "menu_local.h"
 #include "friends.h"
+#include "friends_menu.h"
 #include "settings.h"
 #include "settings_page.h"
 #ifndef CLIENTONLY
@@ -30,6 +31,8 @@ static int dm_mode = 3, pending_mode, pending_dm;
 static char pending_map[64];
 static const int mode_dm_defaults[] = {3, 3, 1, 5};
 static settings_page arena_page, map_page;
+static setting combined_entries[32];
+static int friends_row, return_menu = m_main;
 static setting map_entries[LOCAL_MAPS+1];
 static int initial_bots=1, pending_bots, pending_skill;
 static void ChooseMap(void);
@@ -84,10 +87,24 @@ static void RefreshMaps(void)
 
 void MLocal_Open(void)
 {
+    if (m_state == m_ingame) return_menu = m_ingame;
+    else if (m_state != m_local && m_state != m_friends) return_menu = m_main;
     RefreshMaps();
     choosing_map = false;
     notice[0] = 0;
     M_EnterMenu(m_local);
+    arena_page.marked = 1;
+    arena_page.viewpoint = 0;
+    Settings_OnShow(&arena_page);
+}
+
+void MLocal_OpenFriends(void)
+{
+    if (m_state != m_local) MLocal_Open();
+    choosing_map = false;
+    arena_page.marked = friends_row;
+    arena_page.viewpoint = max(0,friends_row-1);
+    Settings_OnShow(&arena_page);
 }
 
 static void Start(void)
@@ -143,7 +160,7 @@ void MLocal_Connected(void)
 static const char *ReadMap(void) { return map_count ? maps[map_index] : "No maps installed"; }
 static const char *ReadMode(void) { return modes[mode]; }
 static void ToggleMode(qbool back) { mode=(mode+(back?3:1))%4; dm_mode=mode_dm_defaults[mode]; }
-static void Back(void) { M_LeaveMenu(m_main); }
+static void Back(void) { M_LeaveMenu(return_menu); }
 static void SelectMap(void) { map_index=map_page.marked; choosing_map=false; }
 static setting arena_entries[] = {
  ADDSET_SEPARATOR("Local Arena - new game"),
@@ -155,11 +172,10 @@ static setting arena_entries[] = {
 
 #ifdef WITH_FRIENDS
  ADDSET_CUSTOM("Who can join",ReadAccess,ToggleAccess,"Friends opens your saved invitation when the game starts. Only this computer uses the normal local game behavior."),
- ADDSET_ACTION("Friends / invitations",Friends_Open,"Copy a persistent link, join a friend, or manage invitations for the current game."),
 #endif
  ADDSET_ACTION("Start new local game",Start,"Disconnect from the current game and start the selected map with KTX. Bots require navigation support for the map."),
- ADDSET_ACTION("Back to main menu",Back,"Return without changing the current game. Esc during play offers match and bot controls."),
 };
+static setting back_entry = ADDSET_ACTION("Back",Back,"Return to the previous menu without changing the current game.");
 static void ChooseMap(void) {
  int i;RefreshMaps();memset(map_entries,0,sizeof(map_entries));
  for(i=0;i<map_count;++i){map_entries[i].type=stt_action;map_entries[i].label=maps[i];map_entries[i].actionfnc=SelectMap;map_entries[i].description="Choose this map for the next local game. Nothing starts until Start new local game.";}
@@ -167,9 +183,13 @@ static void ChooseMap(void) {
  map_page.count=max(1,map_count);map_page.marked=map_index;map_page.viewpoint=0;Settings_OnShow(&map_page);choosing_map=true;
 }
 void MLocal_Draw(void) {
- M_Unscale_Menu();UI_Print(16,16,va("Local Arena | Selected map: %.48s",ReadMap()),false);
- UI_Print(16,32,notice[0]?notice:"Setup for a new game. Esc during play: match and bot controls.",false);
- Settings_Draw(0,48,vid.width,vid.height-48,choosing_map?&map_page:&arena_page);
+ int top=64;
+ M_Unscale_Menu();UI_Print(16,16,va("Local Arena | Map: %.*s",max(1,(vid.width-32)/8-19),ReadMap()),false);
+ UI_PrintTextBlock(16,32,vid.width-32,24,notice[0]?notice:Friends_MenuNotice(),false);
+#ifdef WITH_FRIENDS
+ if(!choosing_map){UI_PrintTextBlock(16,64,vid.width-32,8,Friends_MenuStatus(),false);top=80;}
+#endif
+ Settings_Draw(0,top,vid.width,vid.height-top,choosing_map?&map_page:&arena_page);
 }
 void MLocal_Key(int key) {
  if(key==K_ESCAPE||key==K_MOUSE2){if(choosing_map)choosing_map=false;else Back();return;}
@@ -177,8 +197,12 @@ void MLocal_Key(int key) {
  Settings_Key(choosing_map?&map_page:&arena_page,key,0);cursor=arena_page.marked;
 }
 qbool MLocal_Mouse(const mouse_state_t *ms) {
+ int top=64;
  mouse_state_t m=*ms;if(ms->button_up==2){MLocal_Key(K_ESCAPE);return true;}
- m.y-=48;m.y_old-=48;return Settings_Mouse_Event(choosing_map?&map_page:&arena_page,&m);
+#ifdef WITH_FRIENDS
+ if(!choosing_map)top=80;
+#endif
+ m.y-=top;m.y_old-=top;return Settings_Mouse_Event(choosing_map?&map_page:&arena_page,&m);
 }
 
 static void DeveloperCommand(void)
@@ -196,11 +220,22 @@ static void DeveloperCommand(void)
     }
     if (!strcmp(Cmd_Argv(1), "mainkey") && m_state == m_main) M_Main_Key(Key_StringToKeynum(Cmd_Argv(2)));
     if (!strcmp(Cmd_Argv(1), "key") && m_state == m_local) MLocal_Key(Key_StringToKeynum(Cmd_Argv(2)));
+    if (!strcmp(Cmd_Argv(1), "mouse") && m_state == m_local) {
+        mouse_state_t ms={0};ms.x=atoi(Cmd_Argv(2));ms.y=atoi(Cmd_Argv(3));ms.x_old=ms.x;ms.y_old=ms.y;MLocal_Mouse(&ms);ms.button_up=1;MLocal_Mouse(&ms);
+    }
+    if (!strcmp(Cmd_Argv(1), "select") && m_state == m_local && !choosing_map)
+        for(i=0;i<arena_page.count;++i) if(arena_page.settings[i].label && !strcmp(arena_page.settings[i].label,Cmd_Argv(2))) {
+            arena_page.marked=i;Settings_OnShow(&arena_page);break;
+        }
     if (!strcmp(Cmd_Argv(1), "map") && m_state == m_local)
         for (i = 0; i < map_count; ++i) if (!strcmp(maps[i], Cmd_Argv(2))) map_index = i;
     if (!strcmp(Cmd_Argv(1), "start")) Start();
     if (!strcmp(Cmd_Argv(1), "bots")) initial_bots=bound(0,atoi(Cmd_Argv(2)),15);
     if (!strcmp(Cmd_Argv(1), "friends") && cbuf_current != &cbuf_svc) allow_friends=atoi(Cmd_Argv(2))!=0;
+    if (!strcmp(Cmd_Argv(1), "rows")) for(i=0;i<arena_page.count;++i) {
+        const setting *s=&arena_page.settings[i];const char *why=Settings_Unavailable(s);
+        Con_Printf("ARENA_ROW index=%d enabled=%d label=%s\n",i,!why,s->label?s->label:"");
+    }
     if (LocalServer()) for (i = 0; i < MAX_CLIENTS; ++i)
         if (svs.clients[i].state != cs_free && svs.clients[i].isBot) ++bots;
     Con_Printf("LOCAL_MENU maps=%d selected=%s row=%d connected=%d bots=%d skill=%d server=%d notice=%s\n",
@@ -212,6 +247,7 @@ static void DeveloperCommand(void)
     strlcpy(server_status, local ? Info_ValueForKey(svs.info, "status") : "none", sizeof(server_status));
     Con_Printf("LOCAL_STATE menu=%d arena=%d mode=%s map=%s ca=%d status=%s\n", m_state, m_state == m_local,
         server_mode, local ? sv.mapname : "none", local ? (int)Cvar_Value("k_clan_arena") : 0, server_status);
+    Con_Printf("ARENA_UI row=%d friends_row=%d choosing_map=%d parent_ingame=%d access_friends=%d ingame=%d\n",arena_page.marked,friends_row,choosing_map,return_menu==m_ingame,allow_friends,m_state==m_ingame);
     if (local && !strcmp(Cmd_Argv(1), "inspect")) {
         for (i = 0; i < MAX_CLIENTS; ++i) {
             client_t *bot = &svs.clients[i];
@@ -224,10 +260,16 @@ static void DeveloperCommand(void)
 
 void MLocal_Init(void)
 {
-    Settings_Page_Init(arena_page,arena_entries);
+    int count=sizeof(arena_entries)/sizeof(arena_entries[0]);
     arena_entries[3].description="KTX deathmatch rule set for the next local game (1-5).";
     arena_entries[4].description="Number of bots to request after connecting. KTX checks map and mode support.";
     arena_entries[5].description="Skill of starting bots, from 1 to 20. Change live bots through the in-game menu.";
+    memcpy(combined_entries,arena_entries,sizeof(arena_entries));
+    friends_row=count+1; /* first action after the invitation section heading */
+    count+=Friends_MenuSettings(combined_entries+count,(int)(sizeof(combined_entries)/sizeof(combined_entries[0]))-count-1);
+    combined_entries[count++]=back_entry;
+    if(friends_row>=count)friends_row=1;
+    Settings_Init(&arena_page,combined_entries,count,"local_arena");
     map_entries[0]=arena_entries[1];Settings_Init(&map_page,map_entries,1,"arena_maps");
     Cmd_AddCommand("menu_local", MLocal_Open);
     Cmd_AddCommand("dev_local_menu", DeveloperCommand);
@@ -238,6 +280,7 @@ void MLocal_Shutdown(void) {}
 void MLocal_Connected(void) {}
 void MLocal_Init(void) {}
 void MLocal_Open(void) {}
+void MLocal_OpenFriends(void) {}
 void MLocal_Draw(void) {}
 void MLocal_Key(int key) {}
 qbool MLocal_Mouse(const mouse_state_t *ms) { return false; }

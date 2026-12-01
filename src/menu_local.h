@@ -5,6 +5,7 @@ void MLocal_Init(void);
 void MLocal_Shutdown(void);
 void MLocal_Connected(void);
 void MLocal_Open(void);
+void MLocal_OpenFriends(void);
 void MLocal_Draw(void);
 void MLocal_Key(int key);
 qbool MLocal_Mouse(const mouse_state_t *ms);

@@ -20,5 +20,6 @@ int VK_ShadowViewIndex(void);
 void VK_ShadowDescriptors(int view,VkDescriptorImageInfo *image, VkDescriptorBufferInfo *buffer);
 void VK_ShadowAddAlias(unsigned first, unsigned count, const float *modelview, float lerp, texture_ref texture, float radius);
 void VK_ShadowStatus(void);
+void VK_ShadowCoronas(void);
 #endif
 #endif

@@ -59,11 +59,31 @@
  X(shadowcasters,"Caster budget","4096",64,8192,64,4,"Maximum surfaces and models per light. Overflow falls back to a complete unshadowed light.") \
  X(maplights,"Map lighting mode","0",0,2,1,4,"0 baked lighting; 1 shadow baked lights; 2 replace baked lighting with bounded realtime map lights.") \
  X(maplightscale,"Map light radius","1",.25,4,.25,4,"Scale radii of BSP and optional lights/<map>.vklights lights. Changes invalidate cached depth.") \
- X(mapambient,"Realtime ambient","0.1",0,1,.05,4,"Base illumination when Map lighting mode is 2. This mode replaces the original lightmaps.")
+ X(mapambient,"Realtime ambient","0.1",0,1,.05,4,"Base illumination when Map lighting mode is 2. This mode replaces the original lightmaps.") \
+ X(materials,"Surface materials","1",0,1,1,4,"Use optional normal/height and surface-property maps. Missing maps retain the original texture.") \
+ X(normal,"Bump strength","1",0,3,0.1,4,"Perturb surface normals. Responds to selected realtime lights and environment reflections; baked lightmaps contain no light direction.") \
+ X(depthmode,"Depth mapping","0",0,2,1,4,"0 off; 1 parallax offset; 2 relief ray march. Requires a height map. Does not change silhouettes or collision.") \
+ X(depth,"Surface depth","2",0,8,0.25,4,"Apparent surface height in world units. Large values can distort texture edges.") \
+ X(reliefsteps,"Relief steps","24",8,48,4,4,"Maximum height-field steps plus five refinement steps. Higher values cost GPU time.") \
+ X(depthdistance,"Depth fade distance","768",128,2048,64,4,"Fade parallax and relief to the original surface at this distance.") \
+ X(specular,"Specular strength","1",0,3,0.1,4,"Scale dielectric highlights from specular/gloss masks. Direct highlights use the existing selected realtime lights.") \
+ X(gloss,"Gloss response","1",0.25,4,0.25,4,"Higher values narrow reflections and specular highlights. Legacy gloss masks do not contain measured roughness.") \
+ X(roughness,"Roughness scale","1",0.1,2,0.1,4,"Scale authored roughness; lower is polished, higher is matte.") \
+ X(pbr,"Metal / rough workflow","1",0,1,1,4,"Use authored metalness masks with GGX specular and reduced metal diffuse. Original lightmaps remain a hybrid approximation.") \
+ X(metalness,"Metalness scale","1",0,1,0.05,4,"Scale the material metalness mask. Missing masks remain dielectric.") \
+ X(environment,"Environment strength","0.3",0,2,0.05,4,"Static environment panorama reflections, including mirror materials. Does not reflect the current room or moving players.") \
+ X(waterrefract,"Water refraction","0",0,16,1,4,"Opaque scene distortion in pixels. Single view only; no second camera. Screen edges clamp; no offscreen information.") \
+ X(waterwaves,"Water waves","1",0,3,0.1,4,"Wave normal strength for water refraction and static reflections.") \
+ X(waterreflect,"Water reflection","0",0,2,0.1,4,"Fresnel reflection of the static environment panorama. No mirrored camera view.") \
+ X(watertint,"Water tint","0.25",0,1,0.05,4,"Blend the original water colour over the refracted scene. Requires Water refraction.") \
+ X(rtlights,"External .rtlights","0",0,2,1,4,"0 BSP lights; 1 prefer maps/<map>.rtlights with BSP fallback; 2 external only. Existing 256 source / 8 active light limits apply.") \
+ X(mirrors,"Static mirror materials","1",0,1,1,4,"Use the environment panorama on explicitly authored mirror materials. No second camera or live room reflection.") \
+ X(lightcookies,"Light cookie strength","1",0,1,.1,4,"Apply imported direction-dependent light filters from .rtlights. Missing filters are white.") \
+ X(lightcoronas,"External light coronas","1",0,2,.1,4,"Scale visible .rtlights coronas. Requires coronas enabled and a clear line of sight to the light.")
 #define CV_ENUM(id,label,def,lo,hi,step,page,help) CV_##id,
 typedef enum { CV_OPTIONS(CV_ENUM) CV_COUNT } cv_id;
 #undef CV_ENUM
-typedef struct { float world[4], floor[4], wall[4], light[4], levels[4], shape[4], rim[4], rimcolor[4], post[4], post2[4], modelview[16]; } cv_params_t;
+typedef struct { float world[4], floor[4], wall[4], light[4], levels[4], shape[4], rim[4], rimcolor[4], post[4], post2[4], modelview[16], mat0[4], mat1[4], mat2[4], water[4], matview[4],matworld[16],matcamera[4]; } cv_params_t;
 void CV_Init(void);
 void CV_InitSettings(void);
 float CV_Value(cv_id id);

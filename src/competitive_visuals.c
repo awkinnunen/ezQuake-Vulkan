@@ -10,6 +10,7 @@ extern void M_Print_GetPoint(int cx, int cy, int *rx, int *ry, const char *str, 
 #ifdef RENDERER_OPTION_VULKAN
 #include <vulkan/vulkan.h>
 #include "vk_shadows.h"
+#include "vk_materials.h"
 #endif
 #ifndef CLIENTONLY
 #include "server.h"
@@ -69,7 +70,7 @@ static int dragging = -1;
 #define EXT(n) (CV_COUNT+(n))
 static const char *groups[]={"World readability","Surface colours","Light response","Cel shading",
  "Player rim","Outline mode","World edges","Model edges","Edge colours",
- "Bloom","Ambient shading","Surface decoration","Scene image","Antialiasing / filtering","Light and shadow maps"};
+ "Bloom","Ambient shading","Surface decoration","Scene image","Antialiasing / filtering","Light and shadow maps","Materials","Water and reflections","External map lights"};
 typedef struct { int index, page, group, depth; } cv_row_t;
 static const cv_row_t layout[]={
  {CV_enable,1,0,0},{CV_detail,1,0,1},{CV_contrast,1,0,1},{CV_pattern,1,0,1},{CV_distance,1,0,1},{CV_saturation,1,0,1},
@@ -86,6 +87,7 @@ static const cv_row_t layout[]={
  {CV_ao,4,10,0},{CV_aoradius,4,10,1},{CV_aomode,4,10,1},{CV_aoquality,4,10,1},{CV_aobias,4,10,1},{EXT(4),4,10,0},
  {CV_shadows,4,14,0},{CV_shadowquality,4,14,1},{CV_shadowsoft,4,14,1},{CV_shadowdistance,4,14,1},
  {CV_shadowlights,4,14,1},{CV_shadowbias,4,14,1},{CV_shadowstrength,4,14,1},{CV_shadowcache,4,14,1},{CV_shadowupdates,4,14,1},{CV_shadowcasters,4,14,1},{CV_maplights,4,14,1},{CV_maplightscale,4,14,2},{CV_mapambient,4,14,2},
+ {CV_materials,4,15,0},{CV_normal,4,15,1},{CV_depthmode,4,15,1},{CV_depth,4,15,1},{CV_reliefsteps,4,15,1},{CV_depthdistance,4,15,1},{CV_specular,4,15,1},{CV_gloss,4,15,1},{CV_roughness,4,15,1},{CV_pbr,4,15,1},{CV_metalness,4,15,1},{CV_environment,4,15,1},{CV_mirrors,4,15,1},{CV_waterrefract,4,16,0},{CV_waterwaves,4,16,1},{CV_waterreflect,4,16,0},{CV_watertint,4,16,1},{CV_rtlights,4,17,0},{CV_lightcookies,4,17,1},{CV_lightcoronas,4,17,1},
  {EXT(5),4,11,0},{EXT(6),4,11,0},
  {CV_hdr,5,12,0},{CV_exposure,5,12,0},{CV_tonemap,5,12,0},{CV_sharpen,5,12,0},
  {EXT(7),5,13,0},{EXT(8),5,13,0},{EXT(14),5,13,0},{CV_RESTART_ROW,5,13,0}
@@ -116,6 +118,25 @@ static const char *Unavailable(int index) {
   if(ExistingValue("r_fullbright")) return "Disable fullbright lighting first.";
   if(!ExistingValue("r_dynamic")||ExistingValue("gl_flashblend")) return "Enable dynamic lights and disable flashblend.";
   if(index!=CV_shadows && !CV_Value(CV_shadows)) return "Enable Dynamic shadows first.";
+ }
+ if(index>CV_materials && index<=CV_environment && !CV_Value(CV_materials)) return "Enable Surface materials first.";
+ if((index==CV_depth||index==CV_depthdistance) && !CV_Value(CV_depthmode))return "Enable Parallax or Relief depth mapping first.";
+ if(index==CV_reliefsteps && CV_Value(CV_depthmode)<2)return "Select Relief depth mapping (2) first.";
+ if(index==CV_metalness && !CV_Value(CV_pbr))return "Enable Metal / rough workflow first.";
+#ifdef RENDERER_OPTION_VULKAN
+ if((index==CV_environment || index==CV_waterreflect || index==CV_mirrors) && !VK_MaterialHasEnvironment())return "Environment panorama missing. Install material resources and restart video.";
+#endif
+ if(index>=CV_waterrefract && index<=CV_watertint && ExistingValue("r_fastturb"))return "Disable Fast liquids first.";
+ if(index==CV_watertint && !CV_Value(CV_waterrefract))return "Enable Water refraction first.";
+ if(index==CV_waterwaves && !CV_Value(CV_waterrefract) && !CV_Value(CV_waterreflect))return "Enable Water refraction or reflection first.";
+ if(index==CV_waterrefract && cl_multiview.integer)return "Water refraction requires a single view.";
+ if((index==CV_lightcookies||index==CV_lightcoronas) && !CV_Value(CV_rtlights))return "Enable External .rtlights first.";
+ if(index==CV_mirrors && !CV_Value(CV_materials))return "Enable Surface materials first.";
+ if(index==CV_rtlights || index==CV_lightcookies || index==CV_lightcoronas) {
+  const char *reason=Unavailable(CV_shadows);
+  if(reason)return reason;
+  if(!CV_Value(CV_shadows)||!CV_Value(CV_maplights))return "Enable Shadow maps and Map lighting mode first.";
+  if(index==CV_lightcoronas && !ExistingValue("gl_coronas"))return "Enable Coronas first.";
  }
  if(index==CV_maplightscale && !CV_Value(CV_maplights))return "Enable Map lighting mode first.";
  if(index==CV_mapambient && CV_Value(CV_maplights)<2)return "Select realtime Map lighting mode (2) first.";
@@ -239,6 +260,10 @@ void CV_Params(cv_params_t *out) {
   out->post2[0]=CV_Value(CV_bloomradius); out->post2[1]=CV_Value(CV_ao);
   out->post2[2]=CV_Value(CV_aoradius); out->post2[3]=CV_Value(CV_sharpen);
  }
+ out->mat0[0]=CV_Value(CV_materials);out->mat0[1]=CV_Value(CV_normal);out->mat0[2]=CV_Value(CV_depthmode);out->mat0[3]=CV_Value(CV_depth);
+ out->mat1[0]=CV_Value(CV_specular);out->mat1[1]=CV_Value(CV_gloss);out->mat1[2]=CV_Value(CV_roughness);out->mat1[3]=CV_Value(CV_metalness);
+ out->mat2[0]=CV_Value(CV_environment);out->mat2[1]=CV_Value(CV_reliefsteps);out->mat2[2]=CV_Value(CV_depthdistance);out->mat2[3]=CV_Value(CV_pbr);
+ out->water[0]=CV_Value(CV_waterrefract);out->water[1]=CV_Value(CV_waterwaves);out->water[2]=CV_Value(CV_waterreflect);out->water[3]=CV_Value(CV_watertint);
  if (!CV_Active()) return;
  out->world[0]=CV_Value(CV_detail); out->world[1]=CV_Value(CV_pattern);
  out->world[2]=CV_Value(CV_contrast); out->world[3]=CV_Value(CV_saturation);

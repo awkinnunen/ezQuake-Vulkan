@@ -1,0 +1,97 @@
+{
+  "id": "ARENA-FRIENDS-001",
+  "date": "2026-09-25",
+  "requested_by": "AWK",
+  "implemented_and_tested_by": "OpenAI Codex",
+  "baseline": "1cb04809fe61905667565f5d7a741395db2bb564",
+  "committed": false,
+  "change": "Friends settings are part of Local Arena; main-menu duplicate removed, in-game and legacy shortcuts focus invitations, explicit confirmation retained.",
+  "build": {
+    "Release": {
+      "status": "pass",
+      "sha256": "09fa920fd2e8e7bee8162c9f6f99ef183dae73f68fb5198f9bc892bc04c7f9fb"
+    },
+    "Debug": {
+      "status": "pass",
+      "sha256": "7e48f382284f903f3d631aeb0b8f5bf792126b4ac8596a5cdf2af99fcccc21b8"
+    }
+  },
+  "menu": {
+    "author": "OpenAI Codex",
+    "scope": "Unified rows, keyboard, map picker, policy, invitation confirmation/cancel, legacy shortcut, local start and in-game return",
+    "date": "2026-09-25",
+    "exeSHA256": "09FA920FD2E8E7BEE8162C9F6F99EF183DAE73F68FB5198F9BC892BC04C7F9FB",
+    "pass": true,
+    "profile": "runtime-arena-friends-mouse",
+    "logSHA256": "9b0cbac7f48ef3e0b65c6b3d189f58f7a1e542b6bdce227b84bddf4f017c4b9a",
+    "validationErrors": 0,
+    "screenshotSHA256": {
+      "ezquake000.png": "559a149a356af59f58bc90a572f2b4db8193cf22b36ce09f79e8a8573fde09af",
+      "ezquake001.png": "6885e1a2fa46fa55680c71dedf8e65b0837424b1f5ae3e3f6c78dd0e45e60266",
+      "ezquake002.png": "27694a8bdba59b3fd9dc394014f92ecf0d93db100161090d2c233db24c06c1ba",
+      "ezquake003.png": "a6a8d736eac419e51b4eb8219e52374494194ae08fd8211824705b079db640e4",
+      "ezquake004.png": "f014ee1117d688890fac33bada03faf69d4b590e4270619830fc4011218c0160",
+      "ezquake005.png": "105738c85fb6ec5df66412b561f69243ea5fc6aaa5959f6d0fb1867852d2a204",
+      "ezquake006.png": "1e27af39dfab469ee62871e8b6555ee9bb7484dfccbd28b8577fe3f25ff69a36",
+      "ezquake007.png": "9f7679a65f9837dfdc602a9b4adf83e020d64fd0af47d330add5948ddf78007f",
+      "ezquake008.png": "0481a9e7b6d340be96c9d693715a973cc32baa5fea621b99730288127a09c1bd"
+    }
+  },
+  "gameplay": {
+    "pass": true,
+    "map": "dm6",
+    "mapTransition": "dm2",
+    "spawnedPlayers": 3,
+    "friendsGuests": 2,
+    "sameProcessRejoin": true,
+    "chatReplicated": true,
+    "closeInvitesKeepsGuests": true,
+    "ordinaryUDPWorks": false,
+    "arenaAutoInvitesAndBot": true,
+    "invitationGateBlocksPlainUDP": true,
+    "cleanExit": true,
+    "scope": "local processes through existing Frag-Net broker, native Vulkan engine",
+    "nativeMenuConfirmation": true,
+    "softwareRendererFixture": false,
+    "uriColdStart": false,
+    "uriWindowsShellAndExistingProcess": false,
+    "uriUnixIPC": false,
+    "uriConfirmationAndCancel": false,
+    "uriSecretRedacted": false,
+    "uriInjectionRejected": false,
+    "profile": "arena-friends-gameplay",
+    "logs": {
+      "host": "492951894af3acce5853f2a06353aa0d4bb55933e9d65203a44cbb8dcdfff4dc",
+      "guest1": "bf1b8549956e8c3673dbf5407f07e61ad7e6edb831a66732a2c10164d833796a",
+      "guest2": "db123ff39924f0f750e99a59b4310369ca0c7c08622181283aab7496619617f2"
+    }
+  },
+  "fixtureCorrection": "First menu assertion confused the Local Arena new-game section heading with an old submenu action. Corrected assertion; later complete runs pass.",
+  "unchanged": [
+    "User configs and controls",
+    "User host identity",
+    "OS invitation-link registration",
+    "Network protocol"
+  ],
+  "notRetested": [
+    "Native Linux/macOS UI and OS protocol handlers",
+    "Cross-city gameplay",
+    "ENABLE_FRIENDS=OFF build"
+  ],
+  "sourceSHA256": {
+    "src/menu.c": "a0b70976aaef27a5f34b20df1b5becae3435630905755eba129d9070ececb8ad",
+    "src/menu_local.c": "f00a96c1034363c95fdde12b6995a8c01be8fe7e41015e5148778bab43f80ab5",
+    "src/menu_local.h": "b3669aac44e7a829416ac139dcabdabf951938078cab763dbbdb926ae5a3b6a1",
+    "src/menu_ingame.c": "1c271633b34e45292be66d4bc66b820d3cb41ba91767a27fb973dae333978d8a",
+    "src/friends.c": "0ed3a52b622aae087f6b83560a08be25afe4800f16aaa951789b60b2f8378312",
+    "src/friends_menu.h": "4a387f3ff401e48a8822b7c4c01e9f4e91c4fc462904195717f592943f26ca75",
+    "tools/Test-ArenaFriendsMenu.ps1": "005ac7c28cc0fd61b9336c73dbe466995c9108dd16e8c103f09516f0079d20a2",
+    "tools/friends-probe/Test-EngineFriends.py": "fff6f350c43fef2a9ab4ed0405bb89b5c5874d005b28ad1c8d0947e29a3f3a33",
+    "docs/FRIENDS.md": "63466e0eee9d99e5552e4be9d769c07e04fc1d70766d9d74983461e271fb2716",
+    "docs/history/UNIFIED-MENUS.md": "f0e070b21c8a60890a3a011d382db3c4fc77c7c5223b7efe8f3faf29d6fab9fa",
+    "docs/history/TIBAZERA-TODO.md": "4452ed2cde61521000a0bb860875491f95670d81c305e2216d2d0e3faa7a5471",
+    "docs/history/DEVELOPMENT.md": "358607141d703dff6b69f124b9f5440f311dd236ca357e83579d1f93a7235e3e",
+    "docs/ATTRIBUTION.md": "e90ec80d1a3dc47395f0067ef741bcd2cd78a5c8fffe30f226ce5b744b4fcc0a",
+    "docs/TODO.md": "43f968ebeb94baac2aeb33a9f092941ab6ab89e3131d5ab2ee967f12b42d31b9"
+  }
+}

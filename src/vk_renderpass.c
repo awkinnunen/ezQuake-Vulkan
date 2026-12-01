@@ -29,6 +29,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include "vk_local.h"
 #include "competitive_visuals.h"
 #include "vk_shadows.h"
+#include "vk_materials.h"
 
 static VkFormat sceneFormat;
 VkFormat VK_SceneFormat(void) { return sceneFormat; }
@@ -123,6 +124,9 @@ typedef enum {
 	// valid to use with this one; only vkCmdBeginRenderPass needs to pick
 	// between them, done once per frame in VK_BeginFrame().
 	vk_renderpass_main_noclear,
+ vk_renderpass_water_resume,
+ vk_renderpass_water_clear,
+ vk_renderpass_water_load,
 	// PERF-OPT-002, OpenAI Codex: single-view offscreen pass is terminal.
 	// Its resolved color is sampled; multisample color is never LOADed again.
 	vk_renderpass_main_terminal,
@@ -192,15 +196,12 @@ static qbool VK_RenderPassCreateVariant(vk_renderpass_id id, qbool clearColor)
 	VK_InitialiseStructure(attachments[1]);
 	attachments[1].format = VK_DepthFormat();
 	attachments[1].samples = attachments[0].samples;
-	// Depth always clears regardless of gl_clear -- matches GL_Clear() in
-	// gl_misc.c, which only gates GL_COLOR_BUFFER_BIT on clear_color and
-	// always ORs in GL_DEPTH_BUFFER_BIT.
-	attachments[1].loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
-	// Every scene pass CLEARs depth; no depth sampling or depth resolve exists.
-	attachments[1].storeOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
+	// Only a mid-view water continuation loads depth; a new view clears it.
+	attachments[1].loadOp = id==vk_renderpass_water_resume ? VK_ATTACHMENT_LOAD_OP_LOAD : VK_ATTACHMENT_LOAD_OP_CLEAR;
+	attachments[1].storeOp = (id==vk_renderpass_water_clear || id==vk_renderpass_water_load || id==vk_renderpass_water_resume) ? VK_ATTACHMENT_STORE_OP_STORE : VK_ATTACHMENT_STORE_OP_DONT_CARE;
 	attachments[1].stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
 	attachments[1].stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
-	attachments[1].initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+	attachments[1].initialLayout = id==vk_renderpass_water_resume ? VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL : VK_IMAGE_LAYOUT_UNDEFINED;
 	attachments[1].finalLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
 
 	// Attachment 2 (MSAA only): the actual swapchain image, written only by
@@ -278,7 +279,7 @@ static qbool VK_RenderPassCreateVariant(vk_renderpass_id id, qbool clearColor)
 	dependency.srcStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
 	dependency.srcAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
 	dependency.dstStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_LATE_FRAGMENT_TESTS_BIT;
-	dependency.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+	dependency.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
 
 	// Render pass
 	VK_InitialiseStructure(renderPassInfo);
@@ -306,6 +307,9 @@ qbool VK_RenderPassCreate(void)
 {
 	return VK_RenderPassCreateVariant(vk_renderpass_main, true) &&
 		VK_RenderPassCreateVariant(vk_renderpass_main_noclear, false) &&
+ VK_RenderPassCreateVariant(vk_renderpass_water_resume, false) &&
+ VK_RenderPassCreateVariant(vk_renderpass_water_clear, true) &&
+ VK_RenderPassCreateVariant(vk_renderpass_water_load, false) &&
 		VK_RenderPassCreateVariant(vk_renderpass_main_terminal, true);
 }
 
@@ -398,7 +402,7 @@ static qbool VK_WorldNormalsRenderPassCreate(void)
 	attachments[1].format = VK_DepthFormat();
 	attachments[1].samples = VK_SAMPLE_COUNT_1_BIT;
 	attachments[1].loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
-	attachments[1].storeOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
+	attachments[1].storeOp = VK_ATTACHMENT_STORE_OP_STORE;
 	attachments[1].stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
 	attachments[1].stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
 	attachments[1].initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
@@ -429,7 +433,7 @@ static qbool VK_WorldNormalsRenderPassCreate(void)
 	dependency.srcStageMask = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
 	dependency.srcAccessMask = 0;
 	dependency.dstStageMask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT | VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT;
-	dependency.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+	dependency.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
 
 	VK_InitialiseStructure(renderPassInfo);
 	renderPassInfo.sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO;
@@ -448,8 +452,10 @@ VkRenderPass VK_MainRenderPass(void)
 	return renderPasses[vk_renderpass_main];
 }
 
+VkRenderPass VK_WaterResumeRenderPass(void) { return renderPasses[vk_renderpass_water_resume]; }
 VkRenderPass VK_FrameRenderPass(qbool clear_color)
 {
+	if(VK_MaterialWaterActive())return renderPasses[clear_color?vk_renderpass_water_clear:vk_renderpass_water_load];
 	// Deferred normals run before the single-view scene. Multiview can resume
 	// a pass, and direct gl_clear 0 frames can LOAD prior color: retain STORE.
 	if (clear_color && vk_options.swapChain.postProcessActive && !cl_multiview.integer)

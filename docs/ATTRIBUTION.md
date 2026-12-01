@@ -317,3 +317,20 @@ tests. The Git commits retain the individual changes and authorship. No upstream
 engine, FTE, libjuice, IXWebSocket, SDL, OpenSSL, Vulkan or nQuake authorship is
 claimed by this project. See docs/UNIX-PORT.md and provenance/unix-port-validation.json
 for tested scope and remaining external gates.
+
+## Material implementation (2026-09-24)
+
+AWK selected the feature scope and excluded light-budget separation/extra camera
+views. OpenAI Codex authored the material modules, shader adaptations, converter,
+parser, controls and tests. Existing ezQuake/tibazera notices are preserved.
+Hemebond and upstream asset contributors retain credit for the downloaded source
+maps; Greg Zaal/Poly Haven provided the CC0 environment photograph. DarkPlaces
+source was consulted for the .rtlights and cube-face conventions; its lighting
+engine was not merged. Local third-party maps are not part of the public source
+or release payload. See docs/MATERIALS.md and the material provenance records.
+
+## Local Arena / Friends menu integration (2026-09-25)
+
+AWK requested the merge. OpenAI Codex authored the menu composition, navigation,
+layout and regression fixtures (ARENA-FRIENDS-001). Existing ezQuake UI and Friends
+transport authorship remains intact. See provenance/arena-friends-validation.json.

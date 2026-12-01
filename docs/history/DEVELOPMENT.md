@@ -1,5 +1,29 @@
 # Development log
 
+## MAT-PLAN-001: materials, reflections and external lights (2026-09-24)
+
+At AWK's request, OpenAI Codex researched resource sources and wrote
+[MATERIALS-AND-REFLECTIONS-PLAN.md](../MATERIALS-AND-REFLECTIONS-PLAN.md). The plan
+covers normal/bump, specular/gloss, parallax/relief, water reflection/refraction,
+mirrors, environment probes, metallic/roughness and DarkPlaces/FTE .rtlights.
+AWK supplied the requested scope; implementation choices and proposed tuning are
+Codex's design. Third-party resource and code authors retain their attribution.
+
+Two small hemebond PK3 releases were downloaded to an isolated workspace audit
+cache, inventoried and hashed. Their counts and provenance are in
+provenance/material-plan-research.json. The texture archive contains 370 bump,
+370 gloss and 10 normal images; 261 gloss images are spatially constant. The
+light archive has 48 .rtlights files, including DM6. QRP and other candidates still
+need acquisition/channel/rights checks; no claim of visually ranked best assets
+is made. No downloaded archive was installed in the active game or public package.
+
+Source review identified prerequisites: separate complete illumination from the
+eight-light shadow budget, preserve the baked-light DM6 correction, define material
+channel semantics, and replace fixed spectator-view resource reuse with explicit
+secondary-view ownership. The active TODO now tracks MAT-00–09. This was research
+and documentation only; engine code, binaries, presets and personal configs did
+not change. No rendering benchmark or new-feature runtime test was performed.
+
 ## PUBLIC-002: saved defaults and raster publication (2026-09-15)
 
 At the user's request, OpenAI Codex packaged the latest saved config as 71
@@ -1285,3 +1309,94 @@ downloaded and SHA-256 checked. The final Linux package also installed and start
 in a clean Ubuntu container without development dependencies. Mac hardware and
 cross-city engine gameplay gates remain open; the software-rendered Linux
 three-instance sequence is explicitly partial evidence (UNIX-GAMEPLAY-001).
+
+## 2026-09-24 — MAT-LITE implementation
+
+AWK approved the material/reflection work while excluding lighting-system
+separation and secondary camera views. OpenAI Codex implemented sidecar resources,
+normal/specular/metal/rough shading, parallax/relief, opaque-view water refraction,
+static panorama reflections, bounded .rtlights/cookies/coronas and native menus.
+The downloaded local maps retain Hemebond/Poly Haven authorship; original Quake
+and nQuake diffuse data/configs were preserved. New code is identified in the
+material modules and materials provenance. No upstream authorship is reassigned.
+
+Validation found and corrected incompatible emission-overlay vertex layouts,
+missing dynamic blend-constant declaration on water, and premultiplication of
+numeric material alpha. Tests also corrected invalidated dynamic depth bias
+after model rendering, the loose-file light override order, and model-specific
+styled lighting. The DM6 acceptance camera initially remained outside the new
+map; the fixture now explicitly resets it and rejects black test images.
+These were implementation/fixture defects, not unimplemented
+GPU features. Full acceptance evidence and remaining practical limits are in
+docs/MATERIALS.md and provenance/materials-validation.json. The excluded full
+lighting/camera architecture remains a design reference, not a completion claim.
+
+The final review aligned emission overlay UVs with base parallax/relief UVs and
+disabled reflections when their environment asset is absent. Final builds and
+SPIR-V validation pass. A subsequent runtime rerun repeatedly stalled at
+SDL_DestroyWindow during startup video restart. Temporary shutdown tracing and
+a native thread stack isolated the wait to Windows IME/TSF, after Vulkan device
+and instance destruction. The diagnostic instrumentation was removed; no Windows
+service or input-process state was changed without the user's approval. This is
+WIN-IME-001, which at that point still required a final runtime rerun. Earlier passing material
+and regression runs remain precisely scoped in the validation record.
+
+AWK subsequently reported `qwcl already running` from the normal material
+launcher. The first launch was stalled in the same Windows text-input stack;
+three verified launch attempts were terminated and the qwcl semaphore was
+confirmed absent. AWK then explicitly authorized restarting ctfmon. OpenAI Codex
+verified the current-session process path as Windows/System32/ctfmon.exe before
+restarting it on 2026-09-24. The final Release binary then passed all 36 material
+cases and 23 image comparisons, including video restarts and normal shutdown,
+with no Vulkan validation errors. This was recovery of the observed Windows
+session, with no engine workaround or Windows settings change. Historical failed
+runs are retained alongside the new passing run in materials-validation.json.
+The final Release 0/2/4/0 multiview regression also passed with HDR, MSAA, SSAO,
+bloom and map shadows enabled and no validation errors.
+
+### MAT-STYLE-001 — Surface materials and styled wall lighting
+
+AWK reported that Surface materials changed walls incorrectly on DM4 and DM6.
+OpenAI Codex reproduced a shader composition error: material-covered surfaces
+applied the Competitive Visuals light curve to combined albedo and lighting,
+while the existing path applied it to lighting alone. With additional material
+effects neutral, the former changed 471,661 E1M1 pixels in SDR and flattened
+painted surface detail. This was a renderer bug, not replacement diffuse art.
+
+The material shader now styles diffuse irradiance before multiplying by albedo;
+reflected energy is accumulated afterward. User settings and resource packs
+were not changed. A new neutral-material regression compares 24 screenshots
+on E1M1/DM4/DM6 with styling on/off and SDR/HDR. All 12 pairs match within one
+8-bit rounding level after the fix; HDR pairs are exact. The first image guard
+rejected DM6's valid dark corridor (standard deviation about 7); visual review
+confirmed a properly rendered scene, and the guard now checks visible coverage
+and detail without rejecting that low-key lighting. The image-equivalence
+tolerance was not relaxed. This closes a gap in the earlier tests, which proved
+controls changed images but did not assert neutrality with lighting styles.
+
+After the fix, Debug/Release builds and all 25 SPIR-V modules pass. The full
+36-case Release material matrix also passes with 23 image comparisons and no
+Vulkan validation errors (`materials-style-fixed`).
+
+## 2026-09-25 — ARENA-FRIENDS-001
+
+AWK requested merging Friends into Local Arena. OpenAI Codex moved the existing
+Friends settings into the native Local Arena page, below new-game setup, with
+separate current-game invitation and join groups. The redundant main-menu entry
+and recursive cross-links were removed. The in-game shortcut and `menu_friends`
+focus the invitation section; returning preserves the in-game menu context.
+Confirmation remains an explicit modal step and Cancel returns to Local Arena.
+Long status messages wrap inside the menu, and mouse coordinates follow the
+shared header height. Host identities, configs, registration and networking
+protocols are unchanged. The first menu test falsely treated the new-game
+section heading as a leftover submenu; its assertion was corrected before the
+final run. Test evidence and source attribution are recorded separately.
+
+Debug and Release builds pass. The final native-menu fixture validates mouse and
+keyboard, map selection, action availability, two confirmation/cancel paths,
+legacy command focus, local game start and return to the in-game menu. Screenshots
+were reviewed at 800x600. A host plus two guest engine instances then passed
+`Test-EngineFriends.py --arena --menu` through Frag-Net: both guests confirmed
+joining, rejoin/chat worked, closing invitations kept current guests, and all
+three players followed DM6 to DM2 before clean exit. These are local processes
+through the real broker; OS registration was not changed or retested.

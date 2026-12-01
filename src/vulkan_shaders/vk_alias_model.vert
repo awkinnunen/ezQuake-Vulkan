@@ -34,6 +34,8 @@ layout(location = 6) out float outMinLumaMix;
 layout(location = 7) out vec3 cvNormal;
 layout(location = 8) out vec3 cvPosition;
 layout(location = 9) out float cvUp;
+layout(location=10) out vec3 materialPosition;
+layout(location=11) out vec3 materialGeometricNormal;
 
 void main()
 {
@@ -60,6 +62,8 @@ void main()
 	clip.z = clip.z * 0.5 + clip.w * 0.5;
 
 	gl_Position = clip;
+ materialPosition=(cv.matWorld*vec4(position,1)).xyz;
+ materialGeometricNormal=transpose(inverse(mat3(cv.matWorld)))*inNormal;
 	cvPosition = cvNormal = vec3(0);
 	cvUp = 0;
 	// Uniform per-draw branch: ordinary rendering and powerup passes do not
